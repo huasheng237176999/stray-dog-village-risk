@@ -717,6 +717,65 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
  body[data-joint=true][data-mode=g] #title{font-size:16px}
  #main[data-layout=joint] td[data-col=delta] small{display:none}
 }
+#hitInfo{background:var(--panel);border-top:1px solid var(--line);color:var(--text);font-size:14px}
+#hitInfo summary{display:flex;gap:10px 26px;align-items:center;padding:10px 22px;cursor:pointer;list-style:none}
+#hitInfo summary::-webkit-details-marker{display:none}
+.hitLabel,.hitHelp{color:var(--deep);font-weight:700}
+.hitHelp{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--tone)}
+.hitHelp:after{content:'';width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+#hitInfo[open] .hitHelp:after{transform:translateY(2px) rotate(225deg)}
+.hitRate{display:inline-flex;gap:8px;align-items:baseline;font-weight:600}
+.hitRate strong{font-size:17px;color:var(--model-a)}
+#hitB strong{color:var(--model-b)}
+.hitRatio{font-size:13px;color:var(--muted);font-weight:500}
+.hitNotes{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;border-top:1px dashed var(--control);padding:10px 22px 14px;line-height:1.75;font-size:13px}
+.hitNotes div{flex:1 1 650px}
+.hitNotes button{color:var(--tone);border-color:var(--accent-line)}
+.hitDetail{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;font-size:14px;background:var(--soft);padding:10px 14px;border-radius:10px;margin-top:10px}
+#main td[data-col=hit]{padding-inline:2px}
+.hitLine{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:550;white-space:nowrap;color:var(--muted)}
+.hitLine+.hitLine{margin-top:3px}
+.hitState{display:inline-block;min-width:4.7em;border-radius:5px;text-align:center;line-height:1.6;font-weight:600;color:var(--text);background:var(--subtle)}
+.hitState.s0{color:white;background:var(--tone)}
+.hitState.s2{color:#1d5389;background:#e2edfc}
+.hitState.s3{color:var(--muted);background:transparent}
+.hitState.s4{color:#854100;background:#ffebc7}
+@media(max-width:1160px){
+ #hitInfo summary{gap:7px 15px;padding:9px 14px;font-size:13px}
+ .hitRate{gap:5px}.hitRate strong{font-size:16px}
+ .hitNotes{padding-inline:14px}.hitLine{font-size:12px;gap:4px}
+ .hitState{min-width:4.3em}
+}
+@media(min-width:701px) and (max-width:1000px){
+ #main th[data-col=hit]>span{text-wrap:balance}
+ #main td[data-col=hit]{padding-inline:0}
+ .hitLine{gap:2px}
+ .hitState{min-width:4em}
+ #main td.why span{white-space:normal}
+ body[data-joint=true] #main td[data-col=g] small{font-size:12px}
+}
+@media(max-width:915px){
+ #hitInfo summary{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+ .hitHelp{grid-area:1/2}
+ .hitLabel{grid-area:1/1/2/-1;justify-self:start;padding-right:65px}
+ .hitRate{gap:6px}
+}
+@media(max-width:700px){
+ #hitInfo summary{padding:9px 12px}
+ .hitLabel,.hitHelp,.hitRate,.hitRatio{font-size:12px}
+ .hitRate{flex-wrap:wrap;gap:1px 5px}
+ .hitRate>span:first-child{width:100%}
+ .hitRate strong{font-size:15px}
+ .hitNotes{font-size:12px}
+ #main tbody tr td[data-col=hit]:not(:first-child){display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:4px;grid-column:1/-1;background:var(--panel);padding:5px 3px}
+ #main td[data-col=hit]:not(:first-child):before{margin:0}
+ .hitLine+.hitLine{margin:0}
+}
+@media(max-width:355px){
+ #main td[data-col=hit]:not(:first-child):before{width:100%}
+ #hitInfo summary{padding-inline:8px;gap:4px}
+ .hitRate{gap:1px 4px}.hitRatio{font-size:11px}
+}
 </style></head>
 <body data-mode="b">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -886,6 +945,23 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
   </div>
  </div>
 </div>
+<details id="hitInfo" hidden>
+ <summary>
+  <span class="hitLabel">全台前 1,500 名 · 機關名單命中率<b id="hitArea"></b></span>
+  <span id="hitA" class="hitRate"></span>
+  <span id="hitB" class="hitRate"></span>
+  <span class="hitHelp">怎麼算</span>
+ </summary>
+ <div class="hitNotes">
+  <div>
+   <p>三版各取全台前 1,500 名，再按縣市統計。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
+   <p id="hitBase"></p>
+   <p>「原版」只看環境潛勢，「加案」納入歷史案件。「僅模型」與「僅機關」代表只有一方入選，「皆未入選」代表兩邊都在前 1,500 名以外。</p>
+   <p>這項比對只隨縣市切換，不受下方名單的名額、搜尋或圖表篩選影響。命中率反映名單重疊程度，無法用來判斷預測準確度。</p>
+  </div>
+  <button type="button" id="hitCsv">下載比對明細</button>
+ </div>
+</details>
 <div id="grid" role="region" aria-labelledby="listTitle">
  <table id="main" aria-labelledby="listTitle"></table>
  <div id="empty" hidden><p>這個範圍內沒有符合條件的資料。</p><button id="clearResult" type="button">清除篩選，保留地區與版本</button></div>
@@ -984,6 +1060,52 @@ function jointSummary(records){
  $('jointArea').textContent=county||'全台';
 }
 
+// The comparison always uses national rank, independent of the list's live quota.
+const topModel=(r,m)=>!!r[m]&&r[m][0]<=jointLimit;
+const hitLabels=['命中','僅模型','僅機關','皆未入選','待核對'];
+function hitIndex(r,m){
+ if(r.pendingYear||r.pending)return 4;
+ return (jointSelected(r)?0:1)+(topModel(r,m)?0:2)
+}
+const hitStatus=(r,m)=>hitLabels[hitIndex(r,m)];
+const hitSort=r=>hitIndex(r,mode==='b'?'b':'a')*10+hitIndex(r,mode==='b'?'a':'b');
+function hitCell(r){
+ return ['a','b'].map(m=>{
+  const i=hitIndex(r,m);
+  return `<span class="hitLine" title="${modes[m]}與機關分析 · 全台前 1,500 名"><span>${m==='b'?'加案':'原版'}</span><b class="hitState s${i}">${hitLabels[i]}</b></span>`
+ }).join('')
+}
+function withHitColumn(data){
+ const sizes=jointView()?[16,9,10,14,10,10,9,7,7,8]:[15,12,12,12,13,7,7,8,14];
+ data.splice(jointView()?3:4,0,['hit','前 1,500 名比對',13,hitSort,hitCell]);
+ return data.map((col,i)=>{col[2]=sizes[i];return col})
+}
+function hitDetails(r){
+ return `<div class="hitDetail"><b>全台前 1,500 名 · 與機關分析比對</b>${['a','b'].map(m=>`<span>${modes[m]}　<b class="hitState s${hitIndex(r,m)}">${hitStatus(r,m)}</b></span>`).join('')}</div>`
+}
+const hitUnion=R.filter(r=>jointSelected(r)||topModel(r,'a')||topModel(r,'b'));
+const hitGroup=()=>hitUnion.filter(r=>!county||r.c===county);
+function updateHitSummary(){
+ $('hitInfo').hidden=!combined();
+ if(!combined())return;
+ const group=hitGroup(),agency=cnt(group,jointSelected),unknown=cnt(group,r=>jointSelected(r)&&r.pendingYear);
+ $('hitArea').textContent=county?' · '+county:'';
+ for(const m of ['a','b']){
+  const all=cnt(group,r=>topModel(r,m)),hits=cnt(group,r=>hitIndex(r,m)===0);
+  const rate=all?(100*hits/all).toFixed(2)+'%':'—';
+  $('hit'+m.toUpperCase()).innerHTML=`<span>${m==='a'?'原版環境潛勢':'環境+案件'}</span><strong>${rate}</strong><span class="hitRatio">${all?num(hits)+' / '+num(all):'無入選'}</span>`
+ }
+ const unverified=cnt(group,r=>r.pending&&topModel(r,'a'));
+ $('hitBase').textContent=`${county||'全台'}機關分析採 113＋114 年合計，共入選 ${num(agency)} 筆，地名待核對 ${num(unknown)} 筆。原版有 ${num(unverified)} 筆圖區待核對。待核對資料保留在各自名單，不計為命中。無入選時顯示「—」。`;
+ $('hitCsv').disabled=!group.length
+}
+$('hitCsv').onclick=()=>{
+ const rows=hitGroup().sort((a,b)=>a.ci-b.ci||(a.joint?.rank??Infinity)-(b.joint?.rank??Infinity)||(a.a?.[0]??Infinity)-(b.a?.[0]??Infinity)||a.b?.[0]-b.b?.[0]);
+ const head=['縣市','鄉鎮市區','村里','村里或圖區代碼','原版與機關','加案與機關','機關全台名次','原版全台名次','加案全台名次','機關兩年總分','原版分數','加案分數','機關113年分數','機關114年分數'];
+ const records=rows.map(r=>[r.c,r.t,r.v,r.pendingYear?'':r.id,hitStatus(r,'a'),hitStatus(r,'b'),r.joint?.rank,r.a?.[0],r.b?.[0],...[r.joint?.total,r.a?.[2],r.b?.[2],r.y[0]?.[9],r.y[1]?.[9]].map(x=>x==null?'':fmt(x))]);
+ saveCsv(head,records,'全台前1500名比對')
+};
+
 const why=(r,m)=>((m==='a'?r.whyA:r.whyB)||[]).map(i=>(m==='a'?db.fa:db.fb)[i]);
 const absent=(r,m)=>r.pendingYear?'地名待核對':m==='a'?'未排名':r.pending?'缺具名村里':r.raw?'未排名':'無採計案件';
 const label=(r,m)=>inset(r,m)?(r[m][1]<=10?'主要':'次要'):r[m]?'名額外':absent(r,m);
@@ -1006,12 +1128,13 @@ function columns(){
  const place=['v','村里與行政區',18,r=>annual?yrData(r).slice(13).join(''):r.t+r.v,placeCell];
  const a=['a','原版'+(nat?'全台':'縣內')+'名次',14,r=>rank(r,'a'),r=>rankCell(r,'a')];
  const b=['b','環境+案件'+(nat?'全台':'縣內')+'名次',15,r=>rank(r,'b'),r=>rankCell(r,'b')];
- if(jointView())return jointColumns(place);
+ if(jointView())return withHitColumn(jointColumns(place));
  const g=combined()?['g','機關全台名次',13,r=>r.joint?.rank,jointRankCell]:['g',yr+' 年機關分級',12,r=>grade(yrData(r))||null,r=>r.pending?'待核對':yrData(r)?badge(grade(yrData(r)))+(r.g?'':'<small>級別篩選外</small>'):badge(0)];
  const counts=[0,1].map(j=>['y'+j,(113+j)+' 年筆數',9,r=>r.yrs?.[j][0],r=>num(r.yrs?.[j][0])]);
  const raw=['raw','兩年合計',10,r=>r.raw,r=>r.raw==null?'—':`<b>${num(r.raw)}</b> 筆`];
  if(annual)return [place,['g',yr+' 年分級',14,r=>grade(yrData(r)),r=>badge(grade(yrData(r)))+`<small>${gradeNames[grade(yrData(r))]}</small>`],['total','機關總分',10,r=>yrData(r)[9],r=>`<b>${fmt(yrData(r)[9])}</b>`],['pub','公安件數',10,r=>yrData(r)[0],r=>num(yrData(r)[0])],['tr','交通件數',10,r=>yrData(r)[1],r=>num(yrData(r)[1])],['pack','群聚件數',10,r=>yrData(r)[2],r=>num(yrData(r)[2])],['coef','可信度係數',12,r=>yrData(r)[3],r=>fmt(yrData(r)[3])],['des',(yr==='114'?'113':'114')+' 年機關分數',13,r=>r.y[1-indexYear(yr)]?.[9],r=>shortY(r.y[1-indexYear(yr)])]];
- return [place,b,g,a,...counts,raw,['why','本版主要因素',17,null,detailWhy]]
+ const modelCols=[place,b,g,a,...counts,raw,['why','本版主要因素',17,null,detailWhy]];
+ return combined()?withHitColumn(modelCols):modelCols
 }
 function filtered(){
  const binding=$('bind').value;
@@ -1070,6 +1193,7 @@ function refresh(){
  $('na').textContent=num(cnt(places,r=>inRegion(r,'a')));$('nb').textContent=num(cnt(places,r=>inRegion(r,'b')));
  const records=R.filter(r=>local(r)&&r.g);
  jointSummary(records);
+ updateHitSummary();
  $('ng').textContent=num(records.length);
  $('g-sub').textContent=referenceLabel();
  $('agencyFoot').textContent='機關比對採 '+referenceLabel()+'。待核對的地名不計入共同名單。';
@@ -1114,6 +1238,7 @@ function village(r){
  }
  const fields=['公安件數','交通件數','群聚件數','公安可信度係數','跨年註記','公安分','交通分','群聚分','跨年分','總分','風險等級'];
  const gov=`<div><h3>機關分析 · 年度分級明細</h3>${miniTable(years,fields.map((h,i)=>[h,...r.y.map(t=>!t?'—':(i===3||i>=5&&i<=9)?fmt(t[i]):esc(t[i]))]))}<p class="note">「—」表示該年度沒有對應紀錄。機關統計與本次點位口徑不同，件數分開列示。</p></div>`;
+ if(combined())html+=hitDetails(r);
  if(r.b)html+=rowMath(r);
  if(!r.pending)html+=`<div class="${point?'pair':''}">${point}${gov}</div>`;
  show(title,html)
@@ -1158,11 +1283,16 @@ function exportRows(rows,name,isAnnual=annual){
   const loc=isAnnual?yrData(r).slice(12):[name==='三版名單聯集'?r.c:owner(r),r.t,r.v];
   return [...loc,r.pendingYear?'':r.id,r.pendingYear?'':owner(r,'a'),titleN(),...modelValues(r,'b'),r.yrs?.[0]?.[0],r.yrs?.[1]?.[0],r.raw,combined()?'113＋114':yr,combined()?'全台前1500名':$('grade').selectedOptions[0].textContent,combined()?'':yrData(r)?.[10]||'',r.g?'是':'否',r.pending||r.pendingYear?'待核對':r.was?'縣市歸屬有異':'已對應村里',...r.y.flatMap(t=>t?[...t.slice(12),...t.slice(0,11)]:Array(14).fill('')),...modelValues(r,'a'),...(r.joint?[r.joint.rank,fmt(r.joint.total),jointSelected(r)?'是':'否',...[0,1,2,8].map(k=>sumYears(r,k)),signedChange(r)==null?'':fmt(signedChange(r))]:Array(8).fill(''))]
  });
+ head.push('原版環境潛勢與機關分析_113+114年全台前1500名','環境潛勢+歷史案件與機關分析_113+114年全台前1500名');
+ records.forEach((line,i)=>line.push(hitStatus(rows[i],'a'),hitStatus(rows[i],'b')));
  if(combined()&&isAnnual){
   const first=[0,1,2,3,52,53,31,45,59,55,56,57,58,54,18];
   const index=[...first,...head.map((_,i)=>i).filter(i=>!first.includes(i))];
   for(const row of [head,...records]){const ordered=index.map(i=>row[i]);row.splice(0,row.length,...ordered)}
  }
+ saveCsv(head,records,name)
+}
+function saveCsv(head,records,name){
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-]/.test(s)&&!/^-[0-9]+(\.[0-9]+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  const csv=[head,...records].map(row=>row.map(quote).join(',')).join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');

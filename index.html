@@ -664,6 +664,59 @@ dialog::backdrop{background:#111820a1}
  .filters label,#agencybox,#gradebox,#scopebox,#limitbox{flex:1 1 27%}
  .filters button{flex:0 1 auto}
 }
+#jointGuide{margin:0 22px 12px;padding:12px 15px 9px;background:var(--panel);border:1px solid var(--accent-line);border-radius:12px}
+.jointSummary{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:16px}
+.jointSummary>div+div{border-left:1px solid var(--line);padding-left:16px}
+.jointSummary b,.jointSummary div>span{display:block}
+.jointSummary b{font-size:15px;color:var(--deep);margin-bottom:3px}
+.jointSummary div>span,#jointGuide p,.jointCalc span{font-size:13px;color:var(--text);line-height:1.65}
+.jointSummary strong{color:var(--tone)}
+#jointGuide summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--tone);margin-top:6px}
+#jointGuide p{margin:5px 0}
+.jointCalc{display:grid;gap:4px;border-radius:10px;border:1px solid #ccdcef;background:#f5f9ff;padding:10px 14px;margin-top:10px;color:var(--model-g);font-size:14px}
+#agencybox{flex-basis:132px}
+#main .delta{font-weight:650}
+body[data-joint=true] #main td[data-col=g] small{font-size:13px}
+#yearByType.jointYears .twin{margin:14px 0}
+@media(max-width:1100px){#jointGuide{margin-inline:12px}.jointSummary{grid-template-columns:1.25fr 1fr 1fr;gap:10px}.jointSummary>div+div{padding-left:10px}.jointSummary b{font-size:14px}}
+@media(min-width:851px) and (max-width:1270px){
+ body[data-joint=true]:not([data-mode=g]) #scopebox{grid-column:1/4}
+ body[data-joint=true]:not([data-mode=g]) .filters .search{grid-column:4/7}
+}
+@media(max-width:850px){
+ #agencybox{flex-basis:27%}
+ #jointGuide{padding:10px 12px}
+ .jointSummary{grid-template-columns:1fr 1fr;gap:7px}
+ .jointSummary>div:first-child{grid-column:1/-1}
+ .jointSummary>div:nth-child(2){padding-left:0;border:0}
+ .jointSummary div>span{font-size:12px}
+}
+@media(max-width:700px){
+ #agencybox{flex-basis:42%}
+ #main[data-layout=joint] tr{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #main[data-layout=joint] td:not(:first-child){grid-column:span 2}
+ #main[data-layout=joint] td[data-col=delta]{grid-row:2;grid-column:5/7}
+ #main[data-layout=joint] td:is([data-col="113"],[data-col="114"]){grid-column:span 3}
+ #main[data-layout=joint] td.on{display:block}
+ #main[data-layout=joint] td[data-col=g] b{font-size:18px;color:var(--deep)}
+ body[data-joint=true] #main td[data-col=g] small{font-size:11px}
+}
+@media(max-width:520px){
+ .jointSummary{display:block}
+ .jointSummary>div+div{padding:5px 0 0;border:0}
+ .jointSummary b{font-size:13px;margin-bottom:1px}
+ #listTitleText{font-size:14px}
+ #jointGuide summary{margin-top:5px}
+}
+
+body[data-joint=true][data-mode=g] #title{text-wrap:balance}
+@media(min-width:851px) and (max-width:1270px){
+ body[data-joint=true]:not([data-mode=g]) #agencybox{min-width:140px}
+}
+@media(max-width:480px){
+ body[data-joint=true][data-mode=g] #title{font-size:16px}
+ #main[data-layout=joint] td[data-col=delta] small{display:none}
+}
 </style></head>
 <body data-mode="b">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -699,7 +752,7 @@ dialog::backdrop{background:#111820a1}
 <main class="wrap">
 <div class="versions" aria-label="選擇名單" role="group">
 <button data-mode="b" aria-pressed="true"><svg><use href="#pin"/></svg><span><b>環境潛勢+歷史案件</b><small>環境與 113、114 年平均案量</small></span><strong id="nb">1,388</strong></button>
-<button data-mode="g" aria-pressed="false"><svg><use href="#book"/></svg><span><b>機關分析</b><small id="g-sub">114 年風險分級表 · 全部四級</small></span><strong id="ng">3,326</strong></button>
+<button data-mode="g" aria-pressed="false"><svg><use href="#book"/></svg><span><b>機關分析</b><small id="g-sub">113＋114 年 · 全台前 1,500 名</small></span><strong id="ng">1,500</strong></button>
 <button data-mode="a" aria-pressed="false"><svg><use href="#land"/></svg><span><b>原版環境潛勢</b><small>8 項環境評分，村內網格取平均</small></span><strong id="na">1,465</strong></button>
 </div>
 <section class="card" id="list">
@@ -732,8 +785,21 @@ dialog::backdrop{background:#111820a1}
  </div>
 </details>
 
+<section id="jointGuide" hidden aria-label="兩年合併方式">
+ <div class="jointSummary">
+  <div><b>113 年總分 ＋ 114 年總分</b><span>兩年都有紀錄時，保留各年 5 分的跨年加分，共 10 分。</span></div>
+  <div><b>全台第 1,500 名　<strong id="cutScore"></strong> 分</b><span id="cutCount"></span></div>
+  <div><b><span id="jointArea"></span>地名核對</b><span>已對應 <strong id="jointMatched"></strong> 筆　待核對 <strong id="jointPending"></strong> 筆</span></div>
+ </div>
+ <details><summary>合併排名與同分怎麼看？</summary>
+  <p>機關提供的是年度分級表。本頁按縣市、鄉鎮市區與村里對應兩年紀錄，合併為 <b id="jointCount"></b> 筆。單一年有紀錄時，另一年按 0 分計，表格以「—」表示。兩年總分不套用單年分級門檻。</p>
+  <p>全台按兩年總分由高到低取前 1,500 名。同分先看 114 年，再看 113 年的分數。仍相同時依 114 年原表順序，缺該年紀錄時依 113 年原表順序。原表先後只用來區分同分名額。</p>
+  <p>篩選縣市後保留全台名次。分數變化為 114 年減 113 年，公安、交通、群聚分別加總兩年件數。無法對應現行村里界的地名保留原文，仍納入機關排名，跨版比對另標「待核對」。</p>
+ </details>
+</section>
+
 <details id="agencyGuide" hidden>
- <summary>機關分析怎麼分級？<small>查看年度計分項目與四級門檻</small></summary>
+ <summary>機關單年怎麼分級？<small>查看年度計分項目與四級門檻</small></summary>
  <div class="scoreBody"><div class="stepsExplain">
   <section><b>① 統計當年度三類案件</b><p>各村里分別統計公安、交通、犬群聚集件數。公安基礎分最高 5 分，交通最高 15 分，群聚最高 6 分。</p></section>
   <section><b>② 公安分數與跨年紀錄</b><p>臺北市、新北市及基隆市公安事件達 10 件時，機關依群聚件數調整公安可信度。113、114 年都有紀錄的村里加 5 分。</p></section>
@@ -744,8 +810,8 @@ dialog::backdrop{background:#111820a1}
 <label>縣市<select id="county"><option value="">全部縣市</option></select></label>
 <label id="orderbox">排序範圍<select id="order"><option value="local">各縣市分組</option><option value="nat">全台混合排名</option></select></label>
 <label id="limitbox"><span id="limitlabel">各縣市前幾名</span><input id="n" type="number" min="1" max="1032" value="70"></label>
-<label id="agencybox">機關年度<select id="agency"><option value="114" selected>114 年</option><option value="113">113 年</option></select></label>
-<label id="gradebox">機關比對級別<select id="grade"><option value="">全部四級</option><option value="1">第 1 級 · 極高風險</option><option value="2">第 2 級 · 高風險</option><option value="3">第 3 級 · 中度風險</option><option value="4">第 4 級 · 監測區</option></select></label>
+<label id="agencybox">機關年度<select id="agency"><option value="both" selected>113＋114 年</option><option value="114">114 年</option><option value="113">113 年</option></select></label>
+<label id="gradebox" hidden>機關比對級別<select id="grade"><option value="">全部四級</option><option value="1">第 1 級 · 極高風險</option><option value="2">第 2 級 · 高風險</option><option value="3">第 3 級 · 中度風險</option><option value="4">第 4 級 · 監測區</option></select></label>
 <label id="scopebox">顯示範圍<select id="scope"><option value="list">本版名單</option><option value="cases">全部有案件村里</option><option value="all">全部村里</option><option value="union">任一版入選</option><option value="all3">三版共同入選</option><option value="only">僅本版入選</option><option value="new">加入案件後入選</option><option value="drop">加入案件後退出</option><option value="gb">機關分析與環境+案件版共同</option><option value="ga">機關分析與原版共同</option><option value="miss">機關分析列入、環境+案件版未選</option></select></label>
 <label id="bindbox" hidden>地名對照<select id="bind"><option value="">全部紀錄</option><option value="ok">已對應</option><option value="none">待核對</option></select></label>
 <label class="search">搜尋村里<input id="q" type="search" placeholder="鄉鎮、村里或代碼" autocomplete="off"></label>
@@ -841,7 +907,7 @@ const norm=s=>String(s||'').replace(/台/g,'臺').replace(/舘/g,'館').replace(
 const modes={a:'原版環境潛勢',b:'環境潛勢+歷史案件',g:'機關分析'},gradeNames=['','極高風險','高風險','中度風險','監測區'],indexYear=yr=>yr==='114'?1:0;
 const full=r=>r.c+r.t+r.v, cnt=(arr,f)=>arr.filter(f).length, pct=(v,d)=>d?(100*v/d).toFixed(1)+'%':'—';
 const size=80;
-let mode='b', county='',nat=false,cap=70,globalN=1465,yr='114',scope='list',query='',sort='',dir=1,page=0,results=[],cols=[],annual=false;
+let mode='b', county='',nat=false,cap=70,globalN=1465,yr='both',scope='list',query='',sort='',dir=1,page=0,results=[],cols=[],annual=false;
 R.forEach((r,i)=>{r.i=i;r.key=norm(full(r)+(r.pendingYear?'':r.id)+r.y.map(z=>z?z.slice(12).join(''):'').join(''));r.ci=C.indexOf(r.c);r.ai=r.was?C.indexOf(r.was):r.ci});
 const places=R.filter(r=>!r.pendingYear);
 const owner=(r,m=mode)=>m==='a'&&r.was?r.was:r.c;
@@ -852,16 +918,72 @@ const both=r=>inset(r,'a')&&inset(r,'b'),any=r=>inset(r,'a')||inset(r,'b')||!!r.
 const scopeFns={cases:r=>r.raw>0,list:r=>inset(r,mode),all:r=>true,union:any,all3:r=>both(r)&&r.g,only:r=>inset(r,mode)&&['a','b','g'].filter(m=>inset(r,m)).length===1,new:r=>inset(r,'b')&&!inset(r,'a'),drop:r=>inset(r,'a')&&!inset(r,'b'),gb:r=>r.g&&inset(r,'b'),ga:r=>r.g&&inset(r,'a'),miss:r=>r.g&&!r.pendingYear&&!inset(r,'b')};
 const tag=(text,cls='')=>`<span class="pill ${cls}">${text}</span>`,badge=v=>v?tag('第 '+v+' 級','l'+v):'<span class="dash">未列入</span>';
 const grade=t=>t?' 一二三四'.indexOf(t[10]?.[1]):0;
-const yrData=r=>r.y[indexYear(yr)];
-const referenceLabel=()=>yr+' 年 · '+($('grade').value?'第 '+$('grade').value+' 級':'全部四級');
+// The supplied annual totals already contain each year's cross-year points.
+const jointLimit=1500;
+const combined=()=>yr==='both',jointView=()=>annual&&combined();
+const yearValue=(r,j,k=9)=>r.y[j]?.[k]??0;
+const sumYears=(r,k)=>yearValue(r,0,k)+yearValue(r,1,k);
+const signedChange=r=>r.y.every(Boolean)?Math.round((r.y[1][9]-r.y[0][9])*100)/100:null;
+function rankAgency(){
+ const rows=R.filter(r=>r.y.some(Boolean));
+ for(const r of rows)r.joint={total:Math.round(sumYears(r,9)*100)/100};
+ const seq=(r,j)=>r.y[j]?.[11]??Number.MAX_SAFE_INTEGER;
+ rows.sort((r,s)=>s.joint.total-r.joint.total||yearValue(s,1)-yearValue(r,1)||yearValue(s,0)-yearValue(r,0)||seq(r,1)-seq(s,1)||seq(r,0)-seq(s,0)||r.i-s.i);
+ rows.forEach((r,i)=>r.joint.rank=i+1);
+ const limit=rows[jointLimit-1].joint.total;
+ return {n:rows.length,limit,tied:cnt(rows,r=>r.joint.total===limit),taken:cnt(rows,r=>r.joint.total===limit&&r.joint.rank<=jointLimit)}
+}
+const jointStats=rankAgency();
+const jointSelected=r=>!!r.joint&&r.joint.rank<=jointLimit;
+const jointLabel='113＋114 年 · 全台前 1,500 名';
+const referenceLabel=()=>combined()?jointLabel:yr+' 年 · '+($('grade').value?'第 '+$('grade').value+' 級':'全部四級');
+const yrData=r=>combined()?(r.y[1]||r.y[0]):r.y[indexYear(yr)];
 function applyReference(){
  yr=$('agency').value;
+ if(combined())$('grade').value='';
+ $('gradebox').hidden=combined();
+ document.body.dataset.joint=String(combined());
  const chosen=Number($('grade').value);
  for(const r of R){
+  if(combined()){r.g=jointSelected(r)?1:0;continue}
   const level=grade(yrData(r));
   r.g=chosen&&level!==chosen?0:level
  }
 }
+function jointRankCell(r){
+ if(!r.joint)return '<span class="dash">'+(r.pending?'待核對':'無紀錄')+'</span>';
+ return `<b class="rank ${r.g?'':'dim'}">${num(r.joint.rank)}</b><small>${fmt(r.joint.total)} 分${r.g?'':' · 名額外'}</small>`
+}
+function jointColumns(place){
+ return [[...place.slice(0,2),17,...place.slice(3)],
+  ['g','全台名次',10,r=>r.joint.rank,r=>`<b class="rank">${num(r.joint.rank)}</b>`],
+  ['total','兩年總分',11,r=>r.joint.total,r=>`<b>${fmt(r.joint.total)}</b>`],
+  ...[0,1].map(j=>[String(113+j),(113+j)+' 年分數',12,r=>r.y[j]?.[9],r=>shortY(r.y[j])]),
+  ['delta','分數變化',10,signedChange,r=>{const x=signedChange(r);return x==null?'—':`<span class="delta">${x>0?'+':''}${fmt(x)}</span><small>${x>0?'增加':x<0?'減少':'持平'}</small>`}],
+  ...['公安','交通','群聚'].map((type,i)=>[['pub','tr','pack'][i],type+'合計',i===2?10:9,r=>sumYears(r,i),r=>num(sumYears(r,i))])
+ ]
+}
+function jointDetails(r){
+ const status=!r.joint?'無年度紀錄':`全台第 ${num(r.joint.rank)} 名`;
+ const total=r.joint?`<small>兩年總分 ${fmt(r.joint.total)} 分 · ${r.g?'入選':'名額外'}</small>`:'';
+ return `<div class="mini ${annual?'active':''}" data-mode="g"><b>機關分析 · 113＋114 年</b><strong>${status}</strong>${total}${r.y.map((t,j)=>`<p>${113+j} 年　${t?fmt(t[9])+' 分 · '+gradeNames[grade(t)]:'—'}</p>`).join('')}</div>`
+}
+function jointMath(r){
+ if(!combined()||!r.joint)return '';
+ const parts=r.y.map((t,j)=>t?`${113+j} 年 ${fmt(t[9])} 分`:`${113+j} 年無紀錄（計 0 分）`);
+ return `<div class="jointCalc"><b>${parts.join(' ＋ ')} ＝ ${fmt(r.joint.total)} 分</b><span>兩年原表已含跨年加分共 ${num(sumYears(r,8))} 分。全台第 ${num(r.joint.rank)} 名${r.g?'，列入前 1,500 名。':'，未列入前 1,500 名。'}</span></div>`
+}
+function jointSummary(records){
+ $('jointGuide').hidden=!jointView();
+ if(!jointView())return;
+ $('cutScore').textContent=fmt(jointStats.limit);
+ $('cutCount').textContent=`全台有 ${num(jointStats.tied)} 筆同分，取其中 ${num(jointStats.taken)} 筆。`;
+ $('jointCount').textContent=num(jointStats.n);
+ $('jointMatched').textContent=num(cnt(records,r=>!r.pendingYear));
+ $('jointPending').textContent=num(cnt(records,r=>r.pendingYear));
+ $('jointArea').textContent=county||'全台';
+}
+
 const why=(r,m)=>((m==='a'?r.whyA:r.whyB)||[]).map(i=>(m==='a'?db.fa:db.fb)[i]);
 const absent=(r,m)=>r.pendingYear?'地名待核對':m==='a'?'未排名':r.pending?'缺具名村里':r.raw?'未排名':'無採計案件';
 const label=(r,m)=>inset(r,m)?(r[m][1]<=10?'主要':'次要'):r[m]?'名額外':absent(r,m);
@@ -884,7 +1006,8 @@ function columns(){
  const place=['v','村里與行政區',18,r=>annual?yrData(r).slice(13).join(''):r.t+r.v,placeCell];
  const a=['a','原版'+(nat?'全台':'縣內')+'名次',14,r=>rank(r,'a'),r=>rankCell(r,'a')];
  const b=['b','環境+案件'+(nat?'全台':'縣內')+'名次',15,r=>rank(r,'b'),r=>rankCell(r,'b')];
- const g=['g',yr+' 年機關分級',12,r=>grade(yrData(r))||null,r=>r.pending?'待核對':yrData(r)?badge(grade(yrData(r)))+(r.g?'':'<small>級別篩選外</small>'):badge(0)];
+ if(jointView())return jointColumns(place);
+ const g=combined()?['g','機關全台名次',13,r=>r.joint?.rank,jointRankCell]:['g',yr+' 年機關分級',12,r=>grade(yrData(r))||null,r=>r.pending?'待核對':yrData(r)?badge(grade(yrData(r)))+(r.g?'':'<small>級別篩選外</small>'):badge(0)];
  const counts=[0,1].map(j=>['y'+j,(113+j)+' 年筆數',9,r=>r.yrs?.[j][0],r=>num(r.yrs?.[j][0])]);
  const raw=['raw','兩年合計',10,r=>r.raw,r=>r.raw==null?'—':`<b>${num(r.raw)}</b> 筆`];
  if(annual)return [place,['g',yr+' 年分級',14,r=>grade(yrData(r)),r=>badge(grade(yrData(r)))+`<small>${gradeNames[grade(yrData(r))]}</small>`],['total','機關總分',10,r=>yrData(r)[9],r=>`<b>${fmt(yrData(r)[9])}</b>`],['pub','公安件數',10,r=>yrData(r)[0],r=>num(yrData(r)[0])],['tr','交通件數',10,r=>yrData(r)[1],r=>num(yrData(r)[1])],['pack','群聚件數',10,r=>yrData(r)[2],r=>num(yrData(r)[2])],['coef','可信度係數',12,r=>yrData(r)[3],r=>fmt(yrData(r)[3])],['des',(yr==='114'?'113':'114')+' 年機關分數',13,r=>r.y[1-indexYear(yr)]?.[9],r=>shortY(r.y[1-indexYear(yr)])]];
@@ -910,6 +1033,7 @@ function orderResults(){
    if(x==null&&y!=null)return 1;if(x!=null&&y==null)return -1;
    if(x!=null&&x!==y)return dir*(typeof x==='string'?x.localeCompare(y,'zh-Hant'):x-y)
   }
+  if(jointView())return r.joint.rank-s.joint.rank;
   if(annual)return yrData(r)[11]-yrData(s)[11];
   return (rank(r,mode)??1e6)-(rank(s,mode)??1e6)||r.i-s.i;
  })
@@ -918,7 +1042,7 @@ function table(){
  const first=page*size,last=Math.min(first+size,results.length);
  const pages=Math.max(1,Math.ceil(results.length/size)),active=k=>k===mode||annual&&k==='total'?'on':'';
  const body=results.slice(first,last).map(r=>`<tr tabindex="0" data-id="${r.i}">${cols.map(([k,h,w,key,cell])=>`<td data-col="${k}" data-label="${h}" class="${active(k)} ${k==='v'?'place':k==='why'?'why':''}">${cell(r)}</td>`).join('')}</tr>`).join('');
- $('main').dataset.layout=annual?'annual':mode;
+ $('main').dataset.layout=jointView()?'joint':annual?'annual':mode;
  $('main').innerHTML=`<colgroup>${cols.map(col=>`<col style="width:${col[2]}%">`).join('')}</colgroup><thead><tr>${cols.map(c=>columnHeading(c,active)).join('')}</tr></thead><tbody>${body}</tbody>`;
  $('empty').hidden=!!results.length;if(!results.length)emptyRegion();$('csv').disabled=!results.length;
  $('pages').hidden=pages===1;$('prev').disabled=!page;$('next').disabled=page>=pages-1;$('grid').scrollTop=0;
@@ -945,17 +1069,18 @@ function refresh(){
  $('limitlabel').textContent=nat?'全台前幾名':'各縣市前幾名';$('n').max=nat?7024:1032;$('n').value=n();
  $('na').textContent=num(cnt(places,r=>inRegion(r,'a')));$('nb').textContent=num(cnt(places,r=>inRegion(r,'b')));
  const records=R.filter(r=>local(r)&&r.g);
+ jointSummary(records);
  $('ng').textContent=num(records.length);
  $('g-sub').textContent=referenceLabel();
  $('agencyFoot').textContent='機關比對採 '+referenceLabel()+'。待核對的地名不計入共同名單。';
- $('title').textContent=(county||'全國')+' · '+(annual?'機關分析 · '+yr+' 年風險分級表':modes[mode]);
- $('description').textContent=mode==='a'?'每格依 8 項環境條件評分，村里取平均。近兩年案量只供對照。｜'+titleN():mode==='b'?'環境潛勢搭配兩年平均案量。有 1 筆就排名，同地同日逐筆計。｜'+titleN():'依機關原表總分排序，同分保留原順序。'+referenceLabel()+' 共 '+num(records.length)+' 筆，地名待核對 '+num(cnt(records,r=>r.pendingYear))+' 筆。';
+ $('title').textContent=(county||'全國')+' · '+(jointView()?'機關分析 · 113＋114 年全台前 1,500 名':annual?'機關分析 · '+yr+' 年風險分級表':modes[mode]);
+ $('description').textContent=mode==='a'?'每格依 8 項環境條件評分，村里取平均。近兩年案量只供對照。｜'+titleN():mode==='b'?'環境潛勢搭配兩年平均案量。有 1 筆就排名，同地同日逐筆計。｜'+titleN():jointView()?'依機關兩年分級表合併試算。先取全台前 1,500 名，再依縣市篩選。點村里查看兩年分數。':'依機關原表總分排序，同分保留原順序。'+referenceLabel()+' 共 '+num(records.length)+' 筆，地名待核對 '+num(cnt(records,r=>r.pendingYear))+' 筆。';
  draw();
 }
 function reset(){
  resetStats();
  for(const id of ['county','grade','bind','q'])$(id).value='';
- $('order').value='local';$('scope').value='list';$('agency').value=yr='114';cap=70;globalN=1465;refresh()
+ $('order').value='local';$('scope').value='list';$('agency').value=yr='both';cap=70;globalN=1465;refresh()
 }
 $('county').insertAdjacentHTML('beforeend',C.map(c=>`<option>${c}</option>`).join(''));
 $('county').onchange=$('order').onchange=refresh;
@@ -978,9 +1103,9 @@ function miniTable(head,rows){
 function village(r){
  const title=r.pendingYear?yrData(r).slice(12).join(''):full(r);
  const caseCard=m=>`<div class="mini ${mode===m?'active':''}" data-mode="${m}"><b>${modes[m]}</b><strong>${r[m]?'縣內第 '+num(r[m][1])+' 名':absent(r,m)}</strong>${r[m]?`<small>${fmt(r[m][2])} 分　·　全台第 ${num(r[m][0])} 名</small><p>${inset(r,m)?'入選 · '+label(r,m):'名額外'}</p><small>${why(r,m).join('、')||'未列主要因素'}</small>`:''}</div>`;
- const g=`<div class="mini ${mode==='g'?'active':''}" data-mode="g"><b>機關分析 · ${yr} 年</b><strong>${r.pending?'地名待核對':yrData(r)?'第 '+grade(yrData(r))+' 級':'該年無紀錄'}</strong>${yrData(r)&&!r.g?'<small>級別篩選外</small>':''}${r.y.map((t,j)=>`<p>${113+j} 年　${t?fmt(t[9])+' 分 · '+gradeNames[grade(t)]:'—'}</p>`).join('')}</div>`;
+ const g=combined()?jointDetails(r):`<div class="mini ${mode==='g'?'active':''}" data-mode="g"><b>機關分析 · ${yr} 年</b><strong>${r.pending?'地名待核對':yrData(r)?'第 '+grade(yrData(r))+' 級':'該年無紀錄'}</strong>${yrData(r)&&!r.g?'<small>級別篩選外</small>':''}${r.y.map((t,j)=>`<p>${113+j} 年　${t?fmt(t[9])+' 分 · '+gradeNames[grade(t)]:'—'}</p>`).join('')}</div>`;
  const note=r.pendingYear?'機關年度表此筆地名未能可靠對應村里。保留原始紀錄，未推定其他版本的結果。':r.pending?'原版保留尚無村里名稱的圖區，以代碼識別。未連結案件與機關資料。':r.was?`原版歸在${r.was}，環境+案件版按村里界歸在${r.c}。兩份名次各自保留，請勿直接換算。`:r.a&&r.b?`原版縣內第 ${r.a[1]} 名，環境+案件版第 ${r.b[1]} 名。兩版的可排序村里與算法不同，名次差異也受候選範圍影響。`:r.b?`這個村里有 ${r.raw} 筆案件，環境+案件版縣內第 ${num(r.b[1])} 名。原版沒有名次。`:'113、114 年均查無採計案件，環境+案件版不排名。';
- let html=`<p class="muted">${r.pendingYear?'年度原表紀錄':esc(r.id)+'　·　有效網格 '+num(r.n)+' 格'}　／　模型名額採${titleN()}</p><div class="triple">${caseCard('b')}${g}${caseCard('a')}</div><div class="block">${note}</div>`;
+ let html=`<p class="muted">${r.pendingYear?'年度原表紀錄':esc(r.id)+'　·　有效網格 '+num(r.n)+' 格'}　／　模型名額採${titleN()}</p><div class="triple">${caseCard('b')}${g}${caseCard('a')}</div><div class="block">${note}</div>${jointMath(r)}`;
  const years=['項目','113 年','114 年'];
  let point='';
  if(r.yrs){
@@ -1017,9 +1142,9 @@ $('help').onclick=()=>show('三份名單怎麼看？',`<div class="method">
 <p>預設顯示環境潛勢+歷史案件，表格與圖表簡稱「環境+案件」。三張卡片分別統計目前地區的模型名額及機關分級紀錄。機關年度及級別會同步更新比對範圍，不改變兩種模型的名次。切換名單會保留地區、年度及搜尋文字。</p>
 <h3>環境潛勢+歷史案件</h3><p>每一筆通過位置檢核且可歸到村里的有效點位都計 1 筆。同日同地有多筆也逐筆計。113 年 17,231 筆，114 年 7,763 筆，合計 24,994 筆。兩年通報管道涵蓋不同，無法僅依筆數判斷風險升降。</p>
 <p>共 5,608 個有案村里。以兩年平均案量搭配八項環境條件和村里規模估算優先順序。每縣市取前 70 名，共 1,388 個村里。機關分數及係數僅供比對。</p>
-<h3>機關分析</h3><p>預設採 114 年完整分級表，共 3,326 筆，另可切換至 113 年的 3,160 筆。可依機關級別篩選。四級包括監測區，列在分級表內不代表都是高風險。113 年與 114 年各有 93、98 筆地名待核對，仍列入機關表及聯集，但不列為已比對成功或已確認未入選。</p>
+<h3>機關分析</h3><p>預設採 113＋114 年全台前 1,500 名。本頁加總兩年原表總分，完整保留各年跨年加分。單年未列入則該年計 0 分。同分先看 114 年，再看 113 年，仍同分依原表順序。可切換 114 年（3,326 筆）或 113 年（3,160 筆）查閱個別年度與四級分布。四級包括監測區，列在分級表內不代表都是高風險。113 年與 114 年各有 93、98 筆地名待核對，仍列入機關表及聯集，但不列為已比對成功或已確認未入選。</p>
 <h3>原版環境潛勢</h3><p>用歷史通報估算環境條件與事件的關聯，將 100 公尺網格的縣內風險分位取平均，作為村里分數。每縣前 70 名共 1,465 筆，其中 7 筆缺村里名稱，保留代碼供核對。</p>
-<h3>動態統計</h3><p>圖表統計符合條件的所有頁面。點圖上的項目可以篩選，再點一次就會取消。每張圖會保留自己的其他選項，並套用其他圖的篩選。兩個圖表分頁可交叉篩選。下載 CSV 會帶入圖表條件。切換名單或更改上方查詢條件時，圖表選取會清除。</p><p>案件量預設按 113、114 年採計筆數合計。切換「分數與密度」可看各分數區間每 100 個有效網格的採計筆數。分子為該組兩年採計筆數，分母為同組有效網格數，再乘以 100。兩個模型的分數基準不同。跨年通報圖按 113、114 年是否有點位區分，點選「僅 113 年」或「僅 114 年」即可查閱村里。地名待核對的資料不列入點位統計。機關年度表改用該年度的公安、交通或群聚件數，分開觀察。</p><h3>年度與名單比較</h3><p>年度圖按我方點位筆數統計。點選某年某類案件的長條，可列出當年有這類紀錄的村里。113、114 年收錄管道不同，筆數變化不一定代表風險升降。名次圖比較兩版的縣內名次，候選範圍和算法都會影響名次。重疊圖的每列代表一種入選組合，實心圓表示列入該版。切換「任一版入選」可查看三份名單的聯集。機關分析的重疊筆數依所選年度和級別計算。機關頁的跨年圖表按原表「跨年度重複」欄統計。</p>
+<h3>動態統計</h3><p>圖表統計符合條件的所有頁面。點圖上的項目可以篩選，再點一次就會取消。每張圖會保留自己的其他選項，並套用其他圖的篩選。兩個圖表分頁可交叉篩選。下載 CSV 會帶入圖表條件。切換名單或更改上方查詢條件時，圖表選取會清除。</p><p>案件量預設按 113、114 年採計筆數合計。切換「分數與密度」可看各分數區間每 100 個有效網格的採計筆數。分子為該組兩年採計筆數，分母為同組有效網格數，再乘以 100。兩個模型的分數基準不同。跨年通報圖按 113、114 年是否有點位區分，點選「僅 113 年」或「僅 114 年」即可查閱村里。地名待核對的資料不列入點位統計。機關合併版分別彙整兩年公安、交通和群聚件數，單年版只計當年。</p><h3>年度與名單比較</h3><p>機關合併版年度圖按機關原表三類件數統計，其他版本按我方點位筆數統計。點選某年某類案件的長條，可列出當年有這類紀錄的村里。113、114 年收錄管道不同，筆數變化不一定代表風險升降。名次圖比較兩版的縣內名次，候選範圍和算法都會影響名次。重疊圖的每列代表一種入選組合，實心圓表示列入該版。切換「任一版入選」可查看三份名單的聯集。機關分析的重疊筆數依所選年度和級別計算。機關合併版比較兩年總分的變化，單年版按原表「跨年度重複」欄統計。</p>
 <h3>如何比對</h3><p>兩個模型預設以縣內前 70 名入選。全台混合時以各版的全台名次選取。入選村里中，縣內前 10 名標為主要，其餘標為次要。兩版分數基準不一，請看名次及入選情形。</p>
 <p class="note">原版有兩個村里的縣市歸屬與新版村里界不同，分別為和平區平等里和泰安鄉梅園村。各版依原始歸屬列名，跨版用村里代碼核對。</p></div>`);
 function exportRows(rows,name,isAnnual=annual){
@@ -1027,13 +1152,18 @@ function exportRows(rows,name,isAnnual=annual){
  const modelHeader=m=>['狀態','縣內名次','全台名次','分數','主要因素'].map(h=>modes[m]+h);
  head.push(...modelHeader('b'),'113年點位筆數','114年點位筆數','兩年點位合計','機關年度','機關比對級別','機關分級','納入機關比對','地名核對');
  for(const y of [113,114])head.push(...'原縣市 原行政區 原村里 公安件數 交通件數 群聚件數 可信度係數 跨年 公安分 交通分 群聚分 跨年分 總分 年度分級'.split(' ').map(t=>'機關'+y+'年'+t));
- head.push(...modelHeader('a'));
+ head.push(...modelHeader('a'),'機關合併全台名次','機關兩年總分','合併前1500名','機關兩年公安合計','機關兩年交通合計','機關兩年群聚合計','機關兩年跨年加分合計','機關分數變化_114減113');
  const modelValues=(r,m)=>[label(r,m),r[m]?.[1],r[m]?.[0],r[m]?fmt(r[m][2]):'',why(r,m).join('、')];
  const records=rows.map(r=>{
   const loc=isAnnual?yrData(r).slice(12):[name==='三版名單聯集'?r.c:owner(r),r.t,r.v];
-  return [...loc,r.pendingYear?'':r.id,r.pendingYear?'':owner(r,'a'),titleN(),...modelValues(r,'b'),r.yrs?.[0]?.[0],r.yrs?.[1]?.[0],r.raw,yr,$('grade').selectedOptions[0].textContent,yrData(r)?.[10]||'',r.g?'是':'否',r.pending||r.pendingYear?'待核對':r.was?'縣市歸屬有異':'已對應村里',...r.y.flatMap(t=>t?[...t.slice(12),...t.slice(0,11)]:Array(14).fill('')),...modelValues(r,'a')]
+  return [...loc,r.pendingYear?'':r.id,r.pendingYear?'':owner(r,'a'),titleN(),...modelValues(r,'b'),r.yrs?.[0]?.[0],r.yrs?.[1]?.[0],r.raw,combined()?'113＋114':yr,combined()?'全台前1500名':$('grade').selectedOptions[0].textContent,combined()?'':yrData(r)?.[10]||'',r.g?'是':'否',r.pending||r.pendingYear?'待核對':r.was?'縣市歸屬有異':'已對應村里',...r.y.flatMap(t=>t?[...t.slice(12),...t.slice(0,11)]:Array(14).fill('')),...modelValues(r,'a'),...(r.joint?[r.joint.rank,fmt(r.joint.total),jointSelected(r)?'是':'否',...[0,1,2,8].map(k=>sumYears(r,k)),signedChange(r)==null?'':fmt(signedChange(r))]:Array(8).fill(''))]
  });
- const quote=v=>{let s=String(v??'');if(/^[=+@\-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ if(combined()&&isAnnual){
+  const first=[0,1,2,3,52,53,31,45,59,55,56,57,58,54,18];
+  const index=[...first,...head.map((_,i)=>i).filter(i=>!first.includes(i))];
+  for(const row of [head,...records]){const ordered=index.map(i=>row[i]);row.splice(0,row.length,...ordered)}
+ }
+ const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-]/.test(s)&&!/^-[0-9]+(\.[0-9]+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  const csv=[head,...records].map(row=>row.map(quote).join(',')).join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download=name+'_'+referenceLabel().replace(/ · /g,'_')+'_'+(county||'全國')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -1043,7 +1173,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-mode],[data-c],[data-id],th[data-key]');if(!el)return;const d=el.dataset;
  if(d.id!=null)return village(R[+d.id]);
  if(d.key){
-  dir=sort===d.key?-dir:['total','raw','y0','y1','113','114','pub','tr','pack','coef','des'].includes(d.key)?-1:1;sort=d.key;page=0;orderResults();table();$('main').querySelector('th[data-key="'+sort+'"]').focus({preventScroll:true});return
+  dir=sort===d.key?-dir:['total','raw','y0','y1','113','114','pub','tr','pack','coef','des','delta'].includes(d.key)?-1:1;sort=d.key;page=0;orderResults();table();$('main').querySelector('th[data-key="'+sort+'"]').focus({preventScroll:true});return
  }
  if(d.c||d.range){
   resetStats();
@@ -1099,7 +1229,7 @@ $('yearBanner').onclick=e=>{
 // Track the first unobscured row in the scrollable table, including at page boundaries.
 function updateListTitle(){
  const grouped=!county&&!nat&&!annual;
- const label=annual?'機關分析 · '+referenceLabel():modes[mode]+'名單';
+ const label=jointView()?'機關分析 · 113＋114 年 · 前 1,500 名':annual?'機關分析 · '+referenceLabel():modes[mode]+'名單';
  const base=county||((nat&&mode!=='g')?'全台混合排名':'全部縣市');
  $('listTitleText').textContent=base+' · '+label;
  $('currentCounty').hidden=!grouped||!results.length;
@@ -1139,6 +1269,13 @@ function chartButton(k,i,d,attrs=''){
 }
 const emptyChart=txt=>`<div class="noStats">${txt}</div>`;
 function firstCats(){
+ if(jointView()){
+  const thresholds=[Infinity,20,17,15,0];
+  return ['20 分以上','17 至未滿 20 分','15 至未滿 17 分','未滿 15 分'].map((label,i)=>({
+   label,color:['var(--deep)','var(--tone)','var(--series)','var(--scroll)'][i],
+   test:r=>r.joint.total>=thresholds[i+1]&&r.joint.total<thresholds[i]
+  }))
+ }
  if(annual){
   return [1,2,3,4].map(k=>({label:'第 '+k+' 級 · '+gradeNames[k],color:'var(--grade'+k+')',test:r=>grade(yrData(r))===k}))
  }
@@ -1147,8 +1284,8 @@ function firstCats(){
 }
 function drawFactors(cats,rows){
  const official=mode==='g';
- $('factorTitle').textContent=official?yr+' 年風險分級':'主要風險因素';
- $('factorSub').textContent=official?'按年度分級統計原表筆數':'列入前三項原因的村里數，每村里可有多項';
+ $('factorTitle').textContent=jointView()?'兩年總分分布':official?yr+' 年風險分級':'主要風險因素';
+ $('factorSub').textContent=jointView()?'合併總分區間內的村里數':official?'按年度分級統計原表筆數':'列入前三項原因的村里數，每村里可有多項';
  const bars=cats.map((d,i)=>({...d,i})).filter(d=>d.count||(!official?selection(0,d.i):d.i<4));
  if(!official)bars.sort((a,b)=>b.count-a.count||a.i-b.i);
  const peak=Math.max(1,...bars.map(d=>d.count));
@@ -1175,6 +1312,7 @@ function metrics(){
  $('statMetric').value=viz.metric
 }
 function amount(r){
+ if(jointView())return sumYears(r,{pub:0,traffic:1,pack:2}[viz.metric]);
  if(annual)return yrData(r)[{pub:0,traffic:1,pack:2}[viz.metric]];
  if(viz.metric==='density')return r.raw!=null&&r.n>0&&r[mode]?+fmt(r[mode][2]):null;
  if(viz.metric==='both')return r.raw;
@@ -1191,7 +1329,7 @@ function volumeCats(){
 }
 function drawVolume(cats,rows){
  const dens=viz.metric==='density',available=rows.filter(r=>amount(r)!=null),skip=rows.length-available.length;
- const source=annual?yr+' 年機關':viz.metric==='both'?'兩年採計':viz.metric+' 年採計';
+ const source=jointView()?'機關兩年合計':annual?yr+' 年機關':viz.metric==='both'?'兩年採計':viz.metric+' 年採計';
  const unit=annual?'件':'筆',total=available.reduce((s,r)=>s+amount(r),0);
  $('volumeTitle').textContent=dens?'各分數區間通報密度':annual?'機關案件量分布':'各村里案件量分布';
  $('volumeSub').textContent=dens?'每 100 個有效網格的兩年採計筆數':source+' '+num(total)+' '+unit+'，柱高為村里數';
@@ -1214,6 +1352,9 @@ function drawVolume(cats,rows){
  $('volumePlot').innerHTML=`<div class="vplot">${cats.map((d,i)=>`<button class="vBar" ${chartButton(1,i,d)}><span class="vRail"><span style="height:${(d.value||0)*100/max}%"><b>${d.text}</b><i></i></span></span><span class="axis">${esc(d.axis)}</span></button>`).join('')}</div>`
 }
 function repeatCats(){
+ if(jointView())return ['114 年較高','兩年相同','113 年較高','僅單年'].map((label,i)=>({
+  label,color:scaleColors[i],test:r=>{const x=signedChange(r);return (x==null?3:x>0?0:x===0?1:2)===i}
+ }));
  const labels=annual?['兩年都有','僅 '+yr+' 年']:['兩年都有','僅 113 年','僅 114 年','兩年無採計'];
  return labels.map((label,i)=>({label,color:annual?['var(--series)','var(--year113)'][i]:scaleColors[i],
   test:r=>annual?(yrData(r)[4]==='是'?0:1)===i:!!r.yrs&&(r.yrs[0][0]?(r.yrs[1][0]?0:1):r.yrs[1][0]?2:3)===i}))
@@ -1222,8 +1363,8 @@ function repeatCats(){
 function drawRepeat(cats,rows){
  const total=cats.reduce((s,d)=>s+d.count,0),count=cats[0].count;
  const skip=rows.length-total;
- $('repeatTitle').textContent=annual?'機關跨年紀錄':'跨年通報情形';
- $('repeatSub').textContent=annual?yr+' 年表中有 '+num(count)+' 筆跨年度重複':num(count)+' 個村里兩年都有案件'+(skip?' · '+num(skip)+' 處待核對未計':'');
+ $('repeatTitle').textContent=jointView()?'兩年分數變化':annual?'機關跨年紀錄':'跨年通報情形';
+ $('repeatSub').textContent=jointView()?'比較同一村里 114 年及 113 年的機關總分':annual?yr+' 年表中有 '+num(count)+' 筆跨年度重複':num(count)+' 個村里兩年都有案件'+(skip?' · '+num(skip)+' 處待核對未計':'');
  if(!total){$('repeatPlot').innerHTML=emptyChart(rows.length?'沒有可對應的案件資料':'沒有符合條件的資料');return}
  let start=0;
  const arcs=cats.map((d,i)=>{
@@ -1235,25 +1376,28 @@ function drawRepeat(cats,rows){
   start+=v;return arc
  }).join('');
  const key=cats.map((d,i)=>`<button class="legendBtn" ${chartButton(2,i,d)}><i style="background:${d.color}"></i><span>${d.label}</span><b>${num(d.count)}</b></button>`).join('');
- $('repeatPlot').innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">${arcs}</svg><span><b>${pct(count,total)}</b>${annual?'兩年都有':'兩年有案'}</span></div><div class="legends">${key}</div>`;
+ $('repeatPlot').innerHTML=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">${arcs}</svg><span><b>${pct(count,total)}</b>${jointView()?'114 年較高':annual?'兩年都有':'兩年有案'}</span></div><div class="legends">${key}</div>`;
 }
 // Comparison charts use the same visible data and cross-filters as the original charts.
 const reportTypes=['公安意外','交通事故','一般通報','犬隻路殺','動物救傷'];
-const yearGroups=()=>reportTypes.flatMap((name,k)=>[0,1].map(year=>({
+const yearTypes=()=>jointView()?['公安事件','交通事故','犬群聚集']:reportTypes;
+const yearGroups=()=>yearTypes().flatMap((name,k)=>[0,1].map(year=>({
  label:(113+year)+' 年'+name,
- amount:r=>r.yrs?.[year]?.[k+1]??0,
- test:r=>(r.yrs?.[year]?.[k+1]??0)>0
+ amount:r=>jointView()?yearValue(r,year,k):r.yrs?.[year]?.[k+1]??0,
+ test:r=>(jointView()?yearValue(r,year,k):r.yrs?.[year]?.[k+1]??0)>0
 })));
 function drawYears(groups,rows){
- const items=rows.filter(r=>r.yrs);
+ $('yearByType').classList.toggle('jointYears',jointView());
+ $('yearByType').querySelector('h3').textContent=jointView()?'機關年度件數':'各類案件點位';
+ const items=jointView()?rows:rows.filter(r=>r.yrs);
  const sum=[0,0];
  for(const [i,d] of groups.entries()){
   d.n=items.reduce((s,r)=>s+d.amount(r),0);sum[i%2]+=d.n;
-  d.tip=d.label+' · '+num(d.n)+' 筆，分布在 '+num(d.count)+' 個村里';
+  d.tip=d.label+' · '+num(d.n)+(jointView()?' 件，分布在 ':' 筆，分布在 ')+num(d.count)+' 個村里';
  }
  const top=Math.max(...groups.map(t=>t.n),1);
- $('yearNote').textContent=items.length?'113 年 '+num(sum[0])+' 筆，114 年 '+num(sum[1])+' 筆'+(rows.length>items.length?' · '+num(rows.length-items.length)+' 筆待核對未計':''):'我方採計點位，不含未對應資料';
- $('yearPlot').innerHTML=items.length?reportTypes.map((name,i)=>`<div class="twin"><span>${name}</span><div>${[2*i,2*i+1].map(k=>{
+ $('yearNote').textContent=jointView()?'依年度原表逐類統計，同一村里可有多類案件':items.length?'113 年 '+num(sum[0])+' 筆，114 年 '+num(sum[1])+' 筆'+(rows.length>items.length?' · '+num(rows.length-items.length)+' 筆待核對未計':''):'我方採計點位，不含未對應資料';
+ $('yearPlot').innerHTML=items.length?yearTypes().map((name,i)=>`<div class="twin"><span>${name}</span><div>${[2*i,2*i+1].map(k=>{
    const d=groups[k];
    return `<button class="pointBar p${k%2}" ${chartButton(3,k,d)}><span class="hRail"><i style="width:${100*d.n/top}%"></i></span><b>${num(d.n)}</b></button>`
  }).join('')}</div></div>`).join(''):emptyChart('沒有可對應的案件點位')
@@ -1306,7 +1450,7 @@ function setDeck(){
  $('comparisonCharts').hidden=!more;
  $('compareFoot').hidden=!more;
  document.querySelectorAll('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.view===viz.view)));
- const switches=more?['年度比較','名次變化','名單重疊']:[$('factorTitle').textContent, viz.metric==='density'?'分數與密度':'案件分布',annual?'跨年紀錄':'跨年通報'];
+ const switches=more?['年度比較','名次變化','名單重疊']:[$('factorTitle').textContent, viz.metric==='density'?'分數與密度':'案件分布',jointView()?'分數變化':annual?'跨年紀錄':'跨年通報'];
  document.querySelectorAll('.chartset').forEach(t=>t.dataset.active=String(viz.mobile));
  document.querySelectorAll('#chartSwitch button').forEach((t,i)=>{t.textContent=switches[i];t.setAttribute('aria-pressed',String(i===viz.mobile))})
 }
@@ -1425,7 +1569,7 @@ $('countyNext').onclick=()=>chooseRegion(adjacentCounty(1));
 function emptyRegion(){
  const clearable=query||$('grade').value||(annual?$('bind').value:scope!=='list')||viz.pick.some(v=>v!=null);
  const all=!!county&&!clearable;
- $('empty').querySelector('p').textContent=all?`${annual?yr+' 年風險分級表':'本版名單'}沒有列入${county}的村里。`:'這個範圍內沒有符合條件的資料。';
+ $('empty').querySelector('p').textContent=all?`${jointView()?'兩年合併前 1,500 名':annual?yr+' 年風險分級表':'本版名單'}沒有列入${county}的村里。`:'這個範圍內沒有符合條件的資料。';
  $('clearResult').textContent=all?'查看全台名單':'清除篩選，保留地區與版本';
  $('clearResult').dataset.all=String(all)
 }

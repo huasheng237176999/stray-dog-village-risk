@@ -790,6 +790,59 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
  #main[data-layout=a] tr td[data-col=a] small{display:inline;margin-left:8px}
  #main[data-layout=b]:not(:has([data-col=hit])) tr td[data-col=b]{grid-column:span 2}
 }
+
+#intro .actions{flex-wrap:wrap;max-width:100%}
+#topCompare{background:var(--tone);color:#fff;border-color:var(--tone)}
+#topCompare:hover{background:var(--deep);color:#fff}
+.matchTools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0 12px}
+.matchTools>span{color:var(--muted);margin-right:auto;font-size:13px}
+.matchTools button,.matchTools select{padding:5px 10px;font-size:13px;color:var(--tone);min-height:34px}
+.matchTools button[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.matchPanel .areaRate{padding:10px 12px;background:var(--tint);border-radius:9px;font-size:14px}
+.areaRate b{color:var(--deep);font-size:17px}
+#content .matchPanel td,#content .matchPanel th{text-align:center;padding:7px 4px}
+#content .matchPanel table :is(th,td):first-child{width:19%;text-align:left;padding-left:8px}
+#content .matchPanel tbody tr:nth-child(even){background:var(--panel)}
+#content #topAreas tbody tr:first-child{background:var(--tint);font-weight:700}
+#content #topAreas tbody tr{cursor:pointer}
+#content #topAreas tbody tr:hover{background:var(--hover-row)}
+.areaLink{background:transparent;border:0;color:var(--tone);padding:4px 0}
+#topAreas strong{color:var(--tone);font-variant-numeric:tabular-nums}
+#content #topDetail td:nth-child(2){width:19%}
+#content .matchPanel .note{font-size:14px}
+@media(max-width:620px){
+ #content .matchPanel .note,#content .matchPanel .areaRate{font-size:12px}
+ #content .matchPanel table :is(th,td):first-child{width:18%;padding-left:1px}
+ #content .matchPanel td,#content .matchPanel th{font-size:11px;padding:7px 1px;line-height:1.35}
+ #content #topAreas :is(th,td):nth-child(6){width:17%}
+ #content #topAreas :is(th,td):last-child{width:16%}
+ #content .matchPanel small,#content .matchPanel .hitLine{font-size:11px}
+ #content .matchPanel .hitState{min-width:3.3em}
+ .areaLink{font-size:12px;white-space:nowrap}
+ .matchTools{gap:5px}
+ .matchTools button,.matchTools select{font-size:12px;padding:5px}
+ .matchTools>span{width:100%}
+ #intro .actions{gap:5px}
+ #intro .actions button{padding-inline:6px}
+}
+@media(max-width:370px){
+ #content .matchPanel td,#content .matchPanel th{font-size:10px}
+ .areaLink{font-size:11px}
+}
+
+
+#dialog:has(.matchPanel) .dhead{height:62px}
+#content .matchPanel table thead th{position:sticky;top:62px;background:var(--tint);z-index:2;text-wrap:balance}
+@media(max-width:620px){
+ #dialog:has(.matchPanel) .dhead{height:56px}
+ #content .matchPanel table thead th{top:56px}
+ #content #topDetail th:first-child{width:22%}
+ #content #topDetail th:nth-child(2){width:17%}
+ #content #topDetail th{padding-inline:4px}
+ #content #topAreas th{padding-inline:2px}
+ #content #topAreas th:nth-child(6){padding-inline:0}
+}
+
 </style></head>
 <body data-mode="b">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -829,7 +882,7 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 <button data-mode="a" aria-pressed="false"><svg><use href="#land"/></svg><span><b>原版環境潛勢</b><small>8 項環境評分，村內網格取平均</small></span><strong id="na">1,465</strong></button>
 </div>
 <section class="card" id="list">
-<div id="intro"><div><h2 id="title"></h2><p id="description"></p></div><div class="actions"><button id="help">怎麼看？</button><button id="compare">與機關名單比對</button></div></div>
+<div id="intro"><div><h2 id="title"></h2><p id="description"></p></div><div class="actions"><button id="help">怎麼看？</button><button id="compare">依名額比對</button><button id="topCompare" type="button">前 150 名比對</button></div></div>
 <details id="landGuide" hidden>
 <summary>原版環境潛勢怎麼算？<small>看網格評分與平均分數</small></summary>
 <div class="scoreBody">
@@ -961,17 +1014,18 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 </div>
 <details id="hitInfo" hidden>
  <summary>
-  <span class="hitLabel">全台前 1,500 名 · 機關名單命中率<b id="hitArea"></b></span>
+  <span class="hitLabel"><b id="hitArea"></b></span>
   <span id="hitB" class="hitRate"></span>
   <span class="hitHelp">怎麼算</span>
  </summary>
  <div class="hitNotes">
   <div>
-   <p>環境潛勢＋歷史案件與機關分析各取全台前 1,500 名，再按縣市統計。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
+   <p>全部縣市看全台前 150 名，選單一縣市則看縣內前 150 名。兩邊都依完整排名選取，不足 150 名採實際入選數。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
    <p id="hitBase"></p>
-   <p>「模型」指環境潛勢＋歷史案件。「僅模型」與「僅機關」代表只有一方入選，「皆未入選」代表兩邊都在前 1,500 名以外。</p>
+   <p>「模型」指環境潛勢＋歷史案件。「僅模型」與「僅機關」代表只有一方入選，「皆未入選」代表兩邊都在前 150 名以外。</p>
    <p>這項比對只隨縣市切換，不受下方名單的名額、搜尋或圖表篩選影響。命中率反映名單重疊程度，無法用來判斷預測準確度。</p>
   </div>
+  <button type="button" id="hitOpen">查看前 150 名</button>
   <button type="button" id="hitCsv">下載比對明細</button>
  </div>
 </details>
@@ -1018,7 +1072,8 @@ function rankAgency(){
  for(const r of rows)r.joint={total:Math.round(sumYears(r,9)*100)/100};
  const seq=(r,j)=>r.y[j]?.[11]??Number.MAX_SAFE_INTEGER;
  rows.sort((r,s)=>s.joint.total-r.joint.total||yearValue(s,1)-yearValue(r,1)||yearValue(s,0)-yearValue(r,0)||seq(r,1)-seq(s,1)||seq(r,0)-seq(s,0)||r.i-s.i);
- rows.forEach((r,i)=>r.joint.rank=i+1);
+ const countyRanks=new Map();
+ rows.forEach((r,i)=>{r.joint.rank=i+1;r.joint.countyRank=(countyRanks.get(r.c)||0)+1;countyRanks.set(r.c,r.joint.countyRank)});
  const limit=rows[jointLimit-1].joint.total;
  return {n:rows.length,limit,tied:cnt(rows,r=>r.joint.total===limit),taken:cnt(rows,r=>r.joint.total===limit&&r.joint.rank<=jointLimit)}
 }
@@ -1073,41 +1128,88 @@ function jointSummary(records){
  $('jointArea').textContent=county||'全台';
 }
 
-// Fixed national comparison is independent of the current quota and filters.
-const topModel=r=>!!r.b&&r.b[0]<=jointLimit;
+// National and county comparisons use complete, independently ranked lists.
+const comparisonN=150;
 const hitLabels=['命中','僅模型','僅機關','皆未入選','待核對'];
-const hitIndex=r=>r.pendingYear||r.pending?4:(jointSelected(r)?0:1)+(topModel(r)?0:2);
-const hitStatus=r=>hitLabels[hitIndex(r)];
-function hitCell(r){
- return `<span class="hitLine" title="環境潛勢＋歷史案件與機關分析 · 全台前 1,500 名"><b class="hitState s${hitIndex(r)}">${hitStatus(r)}</b></span>`
+const hitRank=(r,isCounty)=>r.joint?.[isCounty?'countyRank':'rank'];
+const modelRank=(r,isCounty)=>r.b?.[isCounty?1:0];
+const topModel=(r,isCounty)=>modelRank(r,isCounty)<=comparisonN;
+const topAgency=(r,isCounty)=>hitRank(r,isCounty)<=comparisonN;
+const hitIndex=(r,isCounty=!!county)=>r.pendingYear||r.pending?4:(topAgency(r,isCounty)?0:1)+(topModel(r,isCounty)?0:2);
+const hitStatus=(r,isCounty=!!county)=>hitLabels[hitIndex(r,isCounty)];
+const ratioText=(h,n)=>n?(100*h/n).toFixed(2)+'%':'—';
+const matchScope=c=>(c?'縣內':'全台')+'前 150 名';
+function makeArea(c){
+ const k=!!c;
+ const rows=R.filter(r=>(!k||r.c===c)&&(topModel(r,k)||topAgency(r,k)));
+ rows.sort((r,s)=>(hitRank(r,k)??1e6)-(hitRank(s,k)??1e6)||(modelRank(r,k)??1e6)-(modelRank(s,k)??1e6));
+ const n=cnt(rows,r=>topModel(r,k)),g=cnt(rows,r=>topAgency(r,k)),h=cnt(rows,r=>hitIndex(r,k)===0),p=cnt(rows,r=>r.pendingYear);
+ return {c,k,rows,n,g,h,p,rate:ratioText(h,n),coverage:ratioText(h,g)}
+}
+const comparisonAreas=['',...C].map(makeArea);
+const currentArea=()=>comparisonAreas.find(x=>x.c===county);
+function hitCell(r,k=!!county){
+ return `<span class="hitLine" title="${matchScope(k)} · 模型第 ${num(modelRank(r,k))} 名，機關第 ${num(hitRank(r,k))} 名"><b class="hitState s${hitIndex(r,k)}">${hitStatus(r,k)}</b></span>`
 }
 function withHitColumn(data){
  const sizes=jointView()?[16,9,10,14,10,10,9,7,7,8]:[17,14,14,12,9,9,9,16];
- data.splice(3,0,['hit','前 1,500 名比對',12,hitIndex,hitCell]);
+ data.splice(3,0,['hit',matchScope(county)+'比對',12,r=>hitIndex(r),r=>hitCell(r)]);
  return data.map((col,i)=>{col[2]=sizes[i];return col})
 }
 function hitDetails(r){
- return `<div class="hitDetail"><b>全台前 1,500 名 · 環境潛勢＋歷史案件與機關分析</b>${hitCell(r)}</div>`
+ return [false,true].map(k=>`<div class="hitDetail"><b>${k?r.c:'全台'}前 150 名</b><span>模型名次　${num(modelRank(r,k))}</span><span>機關名次　${num(hitRank(r,k))}</span>${hitCell(r,k)}</div>`).join('')
 }
-const hitUnion=R.filter(r=>jointSelected(r)||topModel(r));
-const hitGroup=()=>hitUnion.filter(r=>!county||r.c===county);
 function updateHitSummary(){
- $('hitInfo').hidden=!combined()||mode==='a';
+ $('topCompare').hidden=$('hitInfo').hidden=!combined()||mode==='a';
  if($('hitInfo').hidden)return;
- const group=hitGroup(),agency=cnt(group,jointSelected),unknown=cnt(group,r=>r.pendingYear);
- $('hitArea').textContent=county?' · '+county:'';
- const all=cnt(group,topModel),hits=cnt(group,r=>hitIndex(r)===0);
- const rate=all?(100*hits/all).toFixed(2)+'%':'—';
- $('hitB').innerHTML=`<span>環境潛勢＋歷史案件</span><strong>${rate}</strong><span class="hitRatio">${all?num(hits)+' / '+num(all):'無入選'}</span>`;
- $('hitBase').textContent=`${county||'全台'}機關分析採 113＋114 年合計，共入選 ${num(agency)} 筆，其中 ${num(unknown)} 筆地名待核對，保留在機關名單內，不計為命中。模型無入選時顯示「—」。`;
- $('hitCsv').disabled=!group.length
+ const {n,g,h,p,rate,rows}=currentArea();
+ $('hitArea').textContent=(county||'全台')+'前 150 名 · 命中率';
+ $('hitB').innerHTML=`<span>環境潛勢＋歷史案件</span><strong>${rate}</strong><span class="hitRatio">${n?num(h)+' / '+num(n):'無入選'}</span>`;
+ $('hitBase').textContent=`${county||'全台'}模型入選 ${n} 筆，機關入選 ${g} 筆，其中 ${p} 筆地名待核對，保留在機關名單內，不計為命中。${!g?'機關沒有可排名的紀錄。':''}`;
+ $('hitCsv').disabled=!rows.length
 }
-$('hitCsv').onclick=()=>{
- const rows=hitGroup().sort((a,b)=>a.ci-b.ci||(a.joint?.rank??Infinity)-(b.joint?.rank??Infinity)||a.b?.[0]-b.b?.[0]);
- const head=['縣市','鄉鎮市區','村里','村里代碼','前1500名比對','環境潛勢+歷史案件全台名次','機關全台名次','機關兩年總分','環境潛勢+歷史案件分數','機關113年分數','機關114年分數'];
- const records=rows.map(r=>[r.c,r.t,r.v,r.pendingYear?'':r.id,hitStatus(r),r.b?.[0],r.joint?.rank,...[r.joint?.total,r.b?.[2],r.y[0]?.[9],r.y[1]?.[9]].map(x=>x==null?'':fmt(x))]);
- saveCsv(head,records,'環境潛勢+歷史案件與機關分析')
-};
+function exportComparison(areas,filename){
+ const label=areas[0].k?'縣內':'全台';
+ const head=['縣市','鄉鎮市區','村里','村里代碼',label+'前150名比對','環境潛勢+歷史案件'+label+'名次','機關'+label+'名次','機關兩年總分','環境潛勢+歷史案件分數','機關113年分數','機關114年分數'];
+ const records=areas.flatMap(({rows,k})=>rows.map(r=>[r.c,r.t,r.v,r.pendingYear?'':r.id,hitStatus(r,k),modelRank(r,k),hitRank(r,k),...[r.joint?.total,r.b?.[2],r.y[0]?.[9],r.y[1]?.[9]].map(x=>x==null?'':fmt(x))]));
+ saveCsv(head,records,'113+114年_'+filename+'前150名比對',false,true)
+}
+$('hitCsv').onclick=()=>exportComparison([currentArea()],county||'全台');
+$('topCompare').onclick=showTopSummary;
+$('hitOpen').onclick=()=>showTopList(currentArea());
+function showTopSummary(){
+ const rows=comparisonAreas.map(({c,n,g,h,p,rate,coverage},i)=>`<tr data-area="${i}"><td><button type="button" class="areaLink">${c||'全台'} ›</button></td><td>${n}</td><td>${g}</td><td>${p}</td><td>${h}</td><td><strong>${rate}</strong><span class="meter"><i style="width:${n?100*h/n:0}%"></i></span></td><td>${coverage}</td></tr>`);
+ show('全台與各縣市前 150 名比對',`<div class="matchPanel">
+ <p class="note"><b>環境潛勢＋歷史案件 × 機關分析</b>　113＋114 年<br>全台按全台名次，各縣市按縣內名次。兩方各取最多 150 名，資料不足時依實際筆數計算。</p>
+ <div class="matchTools"><span>點選地區查看村里與名次</span><button id="allNational">下載全台明細</button><button id="allCounties">下載各縣市明細</button></div>
+ <table id="topAreas"><thead><tr>${['地區','模型入選','機關入選','機關待核對','命中數','命中率','機關涵蓋率'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>
+ <p class="note">命中率以模型入選數為分母，機關涵蓋率以機關入選數為分母。待核對地名不計為命中，分母為零顯示「—」。全台與縣內分開排名，請勿加總。</p></div>`);
+ $('topAreas').onclick=e=>{const tr=e.target.closest('[data-area]');if(tr)showTopList(comparisonAreas[+tr.dataset.area])};
+ $('allNational').onclick=()=>exportComparison([comparisonAreas[0]],'全台');
+ $('allCounties').onclick=()=>exportComparison(comparisonAreas.slice(1),'各縣市')
+}
+function showTopList(area){
+ const {c,k,n,g,h,p,rate,rows}=area;
+ show((c||'全台')+'前 150 名比對',`<div class="matchPanel"><div class="matchTools"><button id="backAreas">‹ 全台與各縣市</button>
+ <select id="topRegion" aria-label="比對地區">${comparisonAreas.map((a,i)=>`<option value="${i}" ${a===area?'selected':''}>${a.c||'全台'}</option>`).join('')}</select>
+ <button id="oneArea">下載本區明細</button></div>
+ <p class="areaRate"><b>命中率 ${rate}</b>　共同入選 ${h} 筆 ／ 模型 ${n} 筆　·　機關 ${g} 筆，其中 ${p} 筆待核對</p>
+ <p class="note">${matchScope(c)}，依 113＋114 年統計。${!g?'機關沒有可排名的紀錄。':''}兩份名單至少一方入選就列入明細，名次超過 150 仍顯示。</p>
+ <div class="matchTools" id="areaFilters">${[-1,0,1,2,4].map((x,i)=>`<button data-state="${x}" aria-pressed="${x===-1}">${x===-1?'全部':hitLabels[x]} ${[rows.length,h,n-h,g-h-p,p][i]}</button>`).join('')}</div>
+ <table id="topDetail"><thead><tr>${['村里與行政區','比對結果','模型名次','機關名次','模型分數','機關總分'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody></tbody></table><p id="noneTop" hidden>這個分類沒有村里。</p></div>`);
+ function populate(selected){
+  const data=rows.filter(r=>selected<0||hitIndex(r,k)===selected);
+  for(const b of $('areaFilters').children)b.setAttribute('aria-pressed',String(+b.dataset.state===selected));
+  $('topDetail').tBodies[0].innerHTML=data.map(r=>`<tr><td><b>${esc(r.v)}</b><small>${esc(r.c)} ${esc(r.t)}</small></td><td>${hitCell(r,k)}</td><td>${num(modelRank(r,k))}</td><td>${num(hitRank(r,k))}</td><td>${fmt(r.b?.[2])}</td><td>${fmt(r.joint?.total)}</td></tr>`).join('');
+  $('noneTop').hidden=!!data.length
+ }
+ populate(-1);
+ $('areaFilters').onclick=e=>{const b=e.target.closest('[data-state]');if(b)populate(+b.dataset.state)};
+ $('backAreas').onclick=showTopSummary;
+ $('oneArea').onclick=()=>exportComparison([area],c||'全台');
+ $('topRegion').onchange=e=>showTopList(comparisonAreas[+e.target.value]);
+ $('backAreas').focus({preventScroll:true})
+}
 
 const why=(r,m)=>((m==='a'?r.whyA:r.whyB)||[]).map(i=>(m==='a'?db.fa:db.fb)[i]);
 const absent=(r,m)=>r.pendingYear?'地名待核對':m==='a'?'未排名':r.pending?'缺具名村里':r.raw?'未排名':'無採計案件';
@@ -1263,7 +1365,7 @@ function compare(){
  let html=`<p class="note">依目前名額比對。環境潛勢＋歷史案件採${titleN()}，機關分析採 ${referenceLabel()}。${county||'全台'}機關共 ${num(t)} 筆，其中 ${num(unknown)} 筆地名待核對，另列於合併名單。</p>
  <div class="triple">${stat('gb','共同入選')}${stat('only','僅環境＋案件')}${stat('miss','僅機關分析')}</div>
  <div class="space"><h3>各縣市入選情形</h3><button id="unionCsv">下載合併名單</button></div>
- <p class="note">命中率 ＝ 共同入選數 ÷ 模型入選數。此處依目前設定的名額統計，不受搜尋或圖表篩選影響。${combined()?'固定全台前 1,500 名的結果請看名單上方。':''}</p>
+ <p class="note">命中率 ＝ 共同入選數 ÷ 模型入選數。此處依目前設定的名額統計，不受搜尋或圖表篩選影響。${combined()?'全台與各縣市前 150 名請另點「前 150 名比對」。':''}</p>
  <table><thead><tr>${['縣市','環境＋案件','機關分析','待核對','共同入選','命中率'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
  for(const c of C){
   const group=R.filter(r=>r.c===c),n=cnt(group,B),h=cnt(group,scopeFns.gb);
@@ -1282,7 +1384,7 @@ $('help').onclick=()=>show('三份名單怎麼看？',`<div class="method">
 <h3>機關分析</h3><p>預設採 113＋114 年全台前 1,500 名。本頁加總兩年原表總分，完整保留各年跨年加分。單年未列入則該年計 0 分。同分先看 114 年，再看 113 年，仍同分依原表順序。可切換 114 年（3,326 筆）或 113 年（3,160 筆）查閱個別年度與四級分布。四級包括監測區，列在分級表內不代表都是高風險。113 年與 114 年各有 93、98 筆地名待核對，仍列入機關表及聯集，但不列為已比對成功或已確認未入選。</p>
 <h3>原版環境潛勢</h3><p>用歷史通報估算環境條件與事件的關聯，將 100 公尺網格的縣內風險分位取平均，作為村里分數。每縣前 70 名共 1,465 筆，其中 7 筆缺村里名稱，保留代碼供核對。</p>
 <h3>動態統計</h3><p>圖表統計符合條件的所有頁面。點圖上的項目可以篩選，再點一次就會取消。每張圖會保留自己的其他選項，並套用其他圖的篩選。兩個圖表分頁可交叉篩選。下載 CSV 會帶入圖表條件。切換名單或更改上方查詢條件時，圖表選取會清除。</p><p>案件量預設按 113、114 年採計筆數合計。切換「分數與密度」可看各分數區間每 100 個有效網格的採計筆數。分子為該組兩年採計筆數，分母為同組有效網格數，再乘以 100。跨年通報圖按 113、114 年是否有點位區分，點選「僅 113 年」或「僅 114 年」即可查閱村里。地名待核對的資料不列入點位統計。機關合併版分別彙整兩年公安、交通和群聚件數，單年版只計當年。</p><h3>年度與名單比較</h3><p>機關合併版年度圖按機關原表三類件數統計，其他版本按我方點位筆數統計。點選某年某類案件的長條，可列出當年有這類紀錄的村里。113、114 年收錄管道不同，筆數變化不一定代表風險升降。名次圖顯示全台名次的分布，重疊圖按目前選取的模型名額、機關年度及級別統計。機關合併版比較兩年總分的變化，單年版按原表「跨年度重複」欄統計。</p>
-<h3>如何比對</h3><p>模型預設每縣市前 70 名，縣內前 10 名標為主要，其餘入選者標為次要。「與機關名單比對」按目前名額統計。「前 1,500 名比對」欄固定比較模型與機關的全台前 1,500 名，隨縣市切換統計地區。</p></div>`);
+<h3>如何比對</h3><p>模型預設每縣市前 70 名，縣內前 10 名標為主要，其餘入選者標為次要。「依名額比對」按目前查詢名額統計。「前 150 名比對」使用兩份完整排名，分別比較全台和每個縣市的前 150 名。</p></div>`);
 function exportRows(rows,name,isAnnual=annual){
  const head=['縣市','行政區','村里','村里代碼','模型名額'];
  const modelHeader=m=>['狀態','縣內名次','全台名次','分數','主要因素'].map(h=>modes[m]+h);
@@ -1299,8 +1401,8 @@ function exportRows(rows,name,isAnnual=annual){
   return [...loc,r.pendingYear?'':r.id,titleN(),...modelValues(r,'b'),r.yrs?.[0]?.[0],r.yrs?.[1]?.[0],r.raw,combined()?'113＋114':yr,combined()?'全台前1500名':$('grade').selectedOptions[0].textContent,combined()?'':yrData(r)?.[10]||'',r.g?'是':'否',r.pending||r.pendingYear?'待核對':'已對應村里',...r.y.flatMap(t=>t?[...t.slice(12),...t.slice(0,11)]:Array(14).fill('')),...(r.joint?[r.joint.rank,fmt(r.joint.total),jointSelected(r)?'是':'否',...[0,1,2,8].map(k=>sumYears(r,k)),signedChange(r)==null?'':fmt(signedChange(r))]:Array(8).fill(''))]
  });
  if(combined()){
-  head.push('環境潛勢+歷史案件與機關分析_113+114年全台前1500名');
-  records.forEach((line,i)=>line.push(hitStatus(rows[i])));
+  head.push('機關縣內名次','全台前150名比對','縣內前150名比對');
+  records.forEach((line,i)=>line.push(rows[i].joint?.countyRank,hitStatus(rows[i],false),hitStatus(rows[i],true)));
  }
  if(combined()&&isAnnual){
   const first=[0,1,2,3,46,47,30,44,53,49,50,51,52,48,17];
@@ -1309,11 +1411,11 @@ function exportRows(rows,name,isAnnual=annual){
  }
  saveCsv(head,records,name)
 }
-function saveCsv(head,records,name,withAgency=true){
+function saveCsv(head,records,name,withAgency=true,areaInName=false){
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-]/.test(s)&&!/^-[0-9]+(\.[0-9]+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  const csv=[head,...records].map(row=>row.map(quote).join(',')).join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download=name+(withAgency?'_'+referenceLabel().replace(/ · /g,'_'):'')+'_'+(county||'全國')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ a.href=URL.createObjectURL(blob);a.download=name+(withAgency?'_'+referenceLabel().replace(/ · /g,'_') :'')+(areaInName?'':'_'+(county||'全國'))+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('csv').onclick=()=>exportRows(results,annual?'機關分析':modes[mode]+'_'+$('scope').selectedOptions[0].textContent);
 document.addEventListener('click',e=>{

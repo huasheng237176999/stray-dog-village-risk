@@ -792,55 +792,183 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 }
 
 #intro .actions{flex-wrap:wrap;max-width:100%}
-#topCompare{background:var(--tone);color:#fff;border-color:var(--tone)}
-#topCompare:hover{background:var(--deep);color:#fff}
-.matchTools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:9px 0 12px}
-.matchTools>span{color:var(--muted);margin-right:auto;font-size:13px}
-.matchTools button,.matchTools select{padding:5px 10px;font-size:13px;color:var(--tone);min-height:34px}
-.matchTools button[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
-.matchPanel .areaRate{padding:10px 12px;background:var(--tint);border-radius:9px;font-size:14px}
+/* The overview uses the model's top 150 denominator, independently of list filters. */
+#hitOverview{margin:0 22px 14px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;gap:clamp(18px,3vw,48px);align-items:center;color:var(--deep)}
+#topCompare{display:grid;text-align:left;justify-items:start;border:0;background:none;color:var(--tone);gap:0;padding:0;font-size:15px}
+#topCompare span:after{content:'›';font-size:18px;line-height:1;margin-left:8px}
+#topCompare:hover span,.areaLink:hover{text-decoration:underline;text-underline-offset:4px}
+#topCompare small,#quickRates small{color:var(--muted);font-size:12px;font-weight:500}
+#quickRates{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+#quickRates>div{display:grid;align-items:baseline;grid-template-columns:auto auto 1fr;column-gap:10px;font-size:14px;font-weight:650}
+#quickRates b{color:var(--tone);font-size:19px}
+#quickRates small{justify-self:end}
+#quickRates .compareBar{grid-column:1/-1;margin-top:5px}
+.compareBar{display:flex;background:var(--track);overflow:hidden;height:6px;border-radius:4px}
+.compareBar i{background:var(--tone)}
+.compareBar i+i{background:var(--year114)}
+#openTrial{background:var(--tone);color:white;border:1px solid var(--tone);border-radius:9px;min-height:40px}
+#openTrial svg{height:18px;width:18px}
+#openTrial:hover{background:var(--deep)}
+#dialog:has(.matchPanel){width:min(1020px,96%);overscroll-behavior:contain}
+#dialog:has(.matchPanel) .dhead{height:60px}
+.matchPanel{font-size:14px}
+.compareNav,.matchTools,.limitTools,.compareTabs,.presets,.customLimit,.rateFigure>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.compareNav,.rateFigure>div{justify-content:space-between}
+.compareTabs{padding:4px;border-radius:10px;background:var(--track);gap:2px}
+.compareTabs button{background:none;border:1px solid transparent;color:var(--text);padding:7px 13px;border-radius:7px}
+.compareTabs button[aria-pressed=true]{background:white;color:var(--tone);border-color:var(--accent-line);box-shadow:0 1px 4px #51321814}
+.compareNav>span,.matchTools>span,.compareNote,.compareGuide,.rateFigure span{color:var(--muted);font-size:13px}
+.compareIntro{margin:12px 0;color:var(--ink);font-size:15px;font-weight:600}
+.compareNote{margin:10px 0 4px}
+.compareGuide summary{cursor:pointer;color:var(--tone);font-weight:650;padding:3px 0}
+.compareGuide p{line-height:1.7}
+.limitTools{gap:10px 18px;margin:10px 0 15px}
+.limitTools label{font-weight:650}
+.customLimit input{width:94px;padding:6px 9px;text-align:center;color:var(--deep);font-weight:650;font-size:16px}
+.customLimit input[aria-invalid=true]{border-color:#ab3212;background:#fff6ee}
+#limitHint{color:var(--muted);font-size:13px}
+#limitError{color:#932c12;font-size:14px;padding:10px 0}
+#rateFigures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:15px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.rateFigure{padding:0 20px;color:var(--deep)}
+.rateFigure+.rateFigure{border-left:1px solid var(--control)}
+.rateFigure strong{color:var(--tone);font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.rateFigure div:first-child b{font-size:16px}
+.rateChange{display:flex;align-items:center;gap:7px}
+.rateChange span{font-weight:600}
+.rateFigure div:last-child b{font-size:13px}
+.rateFigure .compareBar{height:10px;margin:10px 0 8px}
+.trial .rateFigure>div:last-child span:before,.trial .rateFigure>div:last-child b:before{display:inline-block;margin-right:5px;content:'';width:8px;height:8px;background:var(--tone);border-radius:2px}
+.trial .rateFigure>div:last-child b:before{background:var(--year114)}
+.matchTools{margin:12px 0}
+.downloads>span{margin-right:1px}
+#jumpArea{margin-right:auto;min-width:123px}
+.matchTools button,.matchTools select,.presets button{padding:6px 11px;font-size:13px;min-height:36px;color:var(--tone)}
+.matchTools button[aria-pressed=true],.presets button[aria-pressed=true],.matchTools button.primary{background:var(--tone);color:white;border-color:var(--tone)}
+.listTools{margin-top:0}
+#oneArea{margin-left:auto}
+.matchPanel .areaRate{padding:10px 14px;background:var(--tint);border-radius:9px;font-size:14px}
 .areaRate b{color:var(--deep);font-size:17px}
-#content .matchPanel td,#content .matchPanel th{text-align:center;padding:7px 4px}
-#content .matchPanel table :is(th,td):first-child{width:19%;text-align:left;padding-left:8px}
+#content .matchPanel td,#content .matchPanel th{text-align:center;padding:8px 4px;font-size:14px}
+#content .matchPanel table thead th{position:sticky;top:60px;background:var(--tint);z-index:2;text-wrap:balance;font-size:13px;min-height:40px}
+#content .matchPanel table :is(th,td):first-child{width:14%;text-align:left;padding-left:12px}
+#content #topDetail :is(th,td):first-child{width:23%}
 #content .matchPanel tbody tr:nth-child(even){background:var(--panel)}
-#content #topAreas tbody tr:first-child{background:var(--tint);font-weight:700}
+#content #topAreas tbody tr:first-child,#content #topAreas tfoot{background:var(--soft);font-weight:700}
+#content #topAreas tfoot td{border-top:1px solid var(--control);color:var(--deep);padding-block:12px}
 #content #topAreas tbody tr{cursor:pointer}
 #content #topAreas tbody tr:hover{background:var(--hover-row)}
-.areaLink{background:transparent;border:0;color:var(--tone);padding:4px 0}
-#topAreas strong{color:var(--tone);font-variant-numeric:tabular-nums}
-#content #topDetail td:nth-child(2){width:19%}
-#content .matchPanel .note{font-size:14px}
-@media(max-width:620px){
- #content .matchPanel .note,#content .matchPanel .areaRate{font-size:12px}
- #content .matchPanel table :is(th,td):first-child{width:18%;padding-left:1px}
- #content .matchPanel td,#content .matchPanel th{font-size:11px;padding:7px 1px;line-height:1.35}
- #content #topAreas :is(th,td):nth-child(6){width:17%}
- #content #topAreas :is(th,td):last-child{width:16%}
- #content .matchPanel small,#content .matchPanel .hitLine{font-size:11px}
- #content .matchPanel .hitState{min-width:3.3em}
- .areaLink{font-size:12px;white-space:nowrap}
- .matchTools{gap:5px}
- .matchTools button,.matchTools select{font-size:12px;padding:5px}
- .matchTools>span{width:100%}
+.areaLink{display:flex;border:0;background:none;color:var(--tone);padding:2px 0}
+.areaLink span{font-size:17px;line-height:1}
+#topAreas strong{color:var(--tone);font-size:15px}
+#topAreas .compareBar{margin:3px auto 0;height:5px;max-width:98px}
+.gained{color:var(--deep)}
+#topDetail .hitState{font-size:13px}
+.hitState.s5{background:#ffe9b6;color:#713f02}
+#noneTop{padding:25px 0;text-align:center;background:var(--panel);color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ .compareBar i{transform-origin:left;animation:barReveal .3s ease-out}
+ #topAreas tbody tr,.matchTools button,.presets button,#openTrial{transition:background-color .16s ease,color .16s ease}
+ @keyframes barReveal{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+}
+@media(max-width:1020px){
+ #hitOverview{gap:16px}
+ #quickRates{gap:15px}
+ #quickRates>div{font-size:13px;column-gap:6px}
+ #quickRates b{font-size:17px}
+ #quickRates small{justify-self:start;grid-area:2/1}
+ #quickRates .compareBar{grid-area:2/2/3/-1;align-self:center;margin:0}
+ #openTrial{padding-inline:9px;font-size:13px}
+ .rateFigure{padding:0 14px}
+ #content .matchPanel td,#content .matchPanel table thead th{font-size:13px}
+ #content .matchPanel table :is(th,td):first-child{width:12%;padding-left:6px}
+}
+@media(max-width:850px){
+ #hitOverview{display:grid;grid-template-columns:1fr auto;gap:8px;margin-inline:12px;padding:10px 12px}
+ #quickRates{grid-area:2/1/3/-1}
+ #quickRates>div{grid-template-columns:1fr auto auto}
+ #quickRates small{grid-area:auto}
+ #quickRates .compareBar{grid-area:2/1/3/-1;margin:3px 0}
+ #content .matchPanel table thead th{font-size:12px}
+ #topAreas strong{font-size:14px}
+ .compareNav>span{font-size:12px}
+ .rateFigure div:first-child b{font-size:15px}
+ .rateFigure strong{font-size:23px}
+}
+@media(max-width:700px){
+ #dialog:has(.matchPanel){width:100%;max-width:none;border-radius:14px 14px 0 0;margin:auto 0 0;max-height:95dvh}
+ #dialog:has(.matchPanel) .dhead{height:54px}
+ #dialog:has(.matchPanel) #close{width:36px;height:36px}
  #intro .actions{gap:5px}
- #intro .actions button{padding-inline:6px}
+ #hitOverview{margin:0 12px 12px;padding:9px 10px 12px}
+ #topCompare{font-size:14px;align-self:stretch}
+ #topCompare small{display:none}
+ #quickRates{gap:16px}
+ #quickRates>div{grid-template-columns:1fr auto;column-gap:4px;align-items:center}
+ #quickRates>div>span{grid-column:1/-1}
+ #quickRates small{font-size:11px}
+ #quickRates .compareBar{grid-area:3/1/4/-1}
+ #openTrial{min-height:38px;font-size:13px;gap:4px}
+ #openTrial svg{width:15px}
+ .compareIntro{font-size:14px;margin:10px 0}
+ .compareTabs{width:100%}
+ .compareTabs button{flex:1;font-size:14px;padding:7px 2px;min-height:38px}
+ .limitTools{display:grid;grid-template-columns:auto 1fr;gap:8px}
+ .limitTools label{font-size:13px}
+ .presets{gap:4px}
+ .presets button{flex:1;padding:6px 2px;font-size:13px;min-height:39px}
+ .customLimit{grid-area:2/2;font-size:13px}
+ .customLimit input{width:86px}
+ #limitHint{grid-area:2/1;font-size:12px}
+ #rateFigures{grid-template-columns:1fr;padding:2px 12px}
+ .rateFigure{padding:10px 0}
+ .rateFigure+.rateFigure{border-left:0;border-top:1px solid var(--line)}
+ .rateFigure .compareBar{height:7px;margin:6px 0}
+ .rateFigure>div{gap:2px 6px}
+ .rateFigure span,.rateFigure div:last-child b{font-size:12px}
+ .compareNote,.compareGuide{font-size:13px}
+ .matchTools{gap:5px}
+ .matchTools button,.matchTools select{font-size:13px;padding:5px 8px;min-height:39px}
+ .downloads{display:grid;grid-template-columns:repeat(3,1fr)}
+ .downloads>span{white-space:nowrap}
+ #jumpArea{grid-column:span 2;width:100%;min-width:0}
+ .downloads>button{padding-inline:3px}
+ #content .matchPanel table,#content .matchPanel :is(tbody,tfoot){display:block}
+ #content .matchPanel thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #content .matchPanel :is(tbody,tfoot) tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:5px 2px;border-top:1px solid var(--line);padding:8px}
+ #content .matchPanel table :is(tbody,tfoot) tr td{width:auto;padding:0;border:0;text-align:center;font-size:14px;line-height:1.4}
+ #content .matchPanel table :is(tbody,tfoot) tr td:first-child,#content #topDetail tbody tr td:first-child{grid-column:1/3;width:auto;text-align:left;font-size:16px;padding:0}
+ #topAreas .areaLink{white-space:nowrap}
+ #content .matchPanel tr td:nth-child(n+2):before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;font-weight:500}
+ #content #topAreas :is(tbody,tfoot) tr td.mainRate{grid-area:1/3/2/5;display:grid;grid-template-columns:1fr auto;align-items:baseline;text-align:right;column-gap:8px}
+ #content #topAreas .mainRate:before{font-size:13px}
+ #topAreas .areaLink{font-size:16px;min-height:38px}
+ #topAreas strong{font-size:17px}
+ #topAreas .compareBar{grid-column:1/-1;max-width:none;width:100%}
+ #content #topAreas tr td:nth-child(n+7):not(.mainRate){grid-column:span 2}
+ #content .trial #topAreas tr td:nth-child(7){grid-column:span 1}
+ #content #topDetail tr td:nth-child(2){grid-column:span 2;justify-self:end}
+ #content #topDetail tr td:nth-child(2):before{display:none}
+ #content #topDetail td:nth-child(2) .hitState{font-size:13px;padding:3px 7px}
+ #topDetail td small{font-size:12px}
+ .listTools{display:grid;grid-template-columns:auto 1fr auto}
+ .listTools button,.listTools select{padding-inline:4px}
+ .matchPanel .areaRate{font-size:13px}
+ .areaRate b{display:block}
 }
 @media(max-width:370px){
- #content .matchPanel td,#content .matchPanel th{font-size:10px}
- .areaLink{font-size:11px}
-}
-
-
-#dialog:has(.matchPanel) .dhead{height:62px}
-#content .matchPanel table thead th{position:sticky;top:62px;background:var(--tint);z-index:2;text-wrap:balance}
-@media(max-width:620px){
- #dialog:has(.matchPanel) .dhead{height:56px}
- #content .matchPanel table thead th{top:56px}
- #content #topDetail th:first-child{width:22%}
- #content #topDetail th:nth-child(2){width:17%}
- #content #topDetail th{padding-inline:4px}
- #content #topAreas th{padding-inline:2px}
- #content #topAreas th:nth-child(6){padding-inline:0}
+ #hitOverview{margin-inline:8px;padding-inline:7px}
+ #quickRates{gap:9px}
+ #quickRates small{font-size:10px}
+ #quickRates b{font-size:15px}
+ #openTrial{font-size:12px;padding:5px}
+ #content .matchPanel :is(tbody,tfoot) tr{padding-inline:4px}
+ .matchTools button,.matchTools select,.presets button{font-size:12px}
+ #content .matchPanel tr td:nth-child(n+2):before{font-size:11px}
+ #content .trial #topAreas .mainRate:before{font-size:12px}
+ .rateFigure>div:last-child span{font-size:12px}
+ .rateFigure div:first-child b{font-size:14px}
+ .rateChange{gap:4px}.rateChange span{font-size:11px}
+ .rateChange strong{font-size:20px}
 }
 
 </style></head>
@@ -882,7 +1010,12 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 <button data-mode="a" aria-pressed="false"><svg><use href="#land"/></svg><span><b>原版環境潛勢</b><small>8 項環境評分，村內網格取平均</small></span><strong id="na">1,465</strong></button>
 </div>
 <section class="card" id="list">
-<div id="intro"><div><h2 id="title"></h2><p id="description"></p></div><div class="actions"><button id="help">怎麼看？</button><button id="compare">依名額比對</button><button id="topCompare" type="button">前 150 名比對</button></div></div>
+<div id="intro"><div><h2 id="title"></h2><p id="description"></p></div><div class="actions"><button id="help">怎麼看？</button><button id="compare">依名額比對</button></div></div>
+<div id="hitOverview" hidden>
+ <button type="button" id="topCompare" aria-haspopup="dialog"><span>前 150 名比對</span><small>同村里入選即可，名次可不同</small></button>
+ <div id="quickRates"></div>
+ <button type="button" id="openTrial" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>前段涵蓋試算</button>
+</div>
 <details id="landGuide" hidden>
 <summary>原版環境潛勢怎麼算？<small>看網格評分與平均分數</small></summary>
 <div class="scoreBody">
@@ -1020,10 +1153,10 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
  </summary>
  <div class="hitNotes">
   <div>
-   <p>全部縣市看全台前 150 名，選單一縣市則看縣內前 150 名。兩邊都依完整排名選取，不足 150 名採實際入選數。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
+   <p>全部縣市看全台前 150 名，選單一縣市則看縣內前 150 名。同一村里在雙方前 150 名內即算命中，名次可不同。未滿 150 名採實際入選數。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
    <p id="hitBase"></p>
    <p>「模型」指環境潛勢＋歷史案件。「僅模型」與「僅機關」代表只有一方入選，「皆未入選」代表兩邊都在前 150 名以外。</p>
-   <p>這項比對只隨縣市切換，不受下方名單的名額、搜尋或圖表篩選影響。命中率反映名單重疊程度，無法用來判斷預測準確度。</p>
+   <p>頁首的「前段涵蓋試算」可放寬模型名次，查看多涵蓋哪些機關村里。這裡的固定比對只隨縣市切換，不受下方名單的名額、搜尋或圖表篩選影響。命中率反映名單重疊程度，無法用來判斷預測準確度。</p>
   </div>
   <button type="button" id="hitOpen">查看前 150 名</button>
   <button type="button" id="hitCsv">下載比對明細</button>
@@ -1160,8 +1293,9 @@ function hitDetails(r){
  return [false,true].map(k=>`<div class="hitDetail"><b>${k?r.c:'全台'}前 150 名</b><span>模型名次　${num(modelRank(r,k))}</span><span>機關名次　${num(hitRank(r,k))}</span>${hitCell(r,k)}</div>`).join('')
 }
 function updateHitSummary(){
- $('topCompare').hidden=$('hitInfo').hidden=!combined()||mode==='a';
+ $('hitOverview').hidden=$('topCompare').hidden=$('hitInfo').hidden=!combined()||mode==='a';
  if($('hitInfo').hidden)return;
+ $('quickRates').innerHTML=quickRate(comparisonAreas[0])+quickRate(county?currentArea():countySum);
  const {n,g,h,p,rate,rows}=currentArea();
  $('hitArea').textContent=(county||'全台')+'前 150 名 · 命中率';
  $('hitB').innerHTML=`<span>環境潛勢＋歷史案件</span><strong>${rate}</strong><span class="hitRatio">${n?num(h)+' / '+num(n):'無入選'}</span>`;
@@ -1175,39 +1309,159 @@ function exportComparison(areas,filename){
  saveCsv(head,records,'113+114年_'+filename+'前150名比對',false,true)
 }
 $('hitCsv').onclick=()=>exportComparison([currentArea()],county||'全台');
-$('topCompare').onclick=showTopSummary;
+$('topCompare').onclick=()=>showTopSummary(false);
+$('openTrial').onclick=()=>showTopSummary(true);
 $('hitOpen').onclick=()=>showTopList(currentArea());
-function showTopSummary(){
- const rows=comparisonAreas.map(({c,n,g,h,p,rate,coverage},i)=>`<tr data-area="${i}"><td><button type="button" class="areaLink">${c||'全台'} ›</button></td><td>${n}</td><td>${g}</td><td>${p}</td><td>${h}</td><td><strong>${rate}</strong><span class="meter"><i style="width:${n?100*h/n:0}%"></i></span></td><td>${coverage}</td></tr>`);
- show('全台與各縣市前 150 名比對',`<div class="matchPanel">
- <p class="note"><b>環境潛勢＋歷史案件 × 機關分析</b>　113＋114 年<br>全台按全台名次，各縣市按縣內名次。兩方各取最多 150 名，資料不足時依實際筆數計算。</p>
- <div class="matchTools"><span>點選地區查看村里與名次</span><button id="allNational">下載全台明細</button><button id="allCounties">下載各縣市明細</button></div>
- <table id="topAreas"><thead><tr>${['地區','模型入選','機關入選','機關待核對','命中數','命中率','機關涵蓋率'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>
- <p class="note">命中率以模型入選數為分母，機關涵蓋率以機關入選數為分母。待核對地名不計為命中，分母為零顯示「—」。全台與縣內分開排名，請勿加總。</p></div>`);
- $('topAreas').onclick=e=>{const tr=e.target.closest('[data-area]');if(tr)showTopList(comparisonAreas[+tr.dataset.area])};
- $('allNational').onclick=()=>exportComparison([comparisonAreas[0]],'全台');
- $('allCounties').onclick=()=>exportComparison(comparisonAreas.slice(1),'各縣市')
+// For each geography, hold the agency list fixed. Trial rows are a subset of the union.
+const defaultTrialLimit=200, maxTrialLimit=cnt(R,r=>!!r.b);
+let trialLimit=defaultTrialLimit;
+const trialLabels=['原已命中','新增涵蓋','未涵蓋','待核對'];
+function trialStatus(r,k){
+ const state=hitIndex(r,k),rank=modelRank(r,k);
+ if(state===4)return 3;
+ if(state===0)return 0;
+ return state===2&&rank>comparisonN&&rank<=trialLimit?1:2
 }
-function showTopList(area){
- const {c,k,n,g,h,p,rate,rows}=area;
- show((c||'全台')+'前 150 名比對',`<div class="matchPanel"><div class="matchTools"><button id="backAreas">‹ 全台與各縣市</button>
+function comparisonTotals(areas){
+ const sum=key=>areas.reduce((v,a)=>v+a[key],0);
+ const n=sum('n'),g=sum('g'),h=sum('h'),p=sum('p');
+ return {c:'分縣合計',n,g,h,p,rate:ratioText(h,n),coverage:ratioText(h,g)}
+}
+const countySum=comparisonTotals(comparisonAreas.slice(1));
+function trialStats(){
+ const rows=comparisonAreas.map(a=>({...a,extra:cnt(a.rows,r=>topAgency(r,a.k)&&trialStatus(r,a.k)===1)}));
+ const extra=rows.slice(1).reduce((total,a)=>total+a.extra,0);
+ return [...rows,{...countySum,extra}].map(a=>({...a,covered:a.h+a.extra,trialRate:ratioText(a.h+a.extra,a.g),gain:a.g?fmt(100*a.extra/a.g):'—'}))
+}
+function compareBar(h,n,extra=0){
+ const width=x=>n?100*x/n:0;
+ return `<span class="compareBar" aria-hidden="true"><i style="width:${width(h)}%"></i><i style="width:${width(extra)}%"></i></span>`
+}
+function quickRate(a){
+ return `<div><span>${a.c||'全台'}命中率</span><b>${a.rate}</b><small>${num(a.h)} / ${num(a.n)}</small>${compareBar(a.h,a.n)}</div>`
+}
+function exportHitSummary(stats){
+ const head=['地區','模型前150名入選','機關前150名入選','機關待核對','命中數','命中率','機關涵蓋率','核對後涵蓋率','僅模型','僅機關','模型試算名次上限','新增涵蓋','涵蓋總數','試算涵蓋率','增加百分點','未涵蓋（不含待核對）'];
+ const records=stats.map(a=>[a.c||'全台',a.n,a.g,a.p,a.h,a.rate,a.coverage,ratioText(a.h,a.g-a.p),a.n-a.h,a.g-a.h-a.p,trialLimit,a.extra,a.covered,a.trialRate,a.gain,a.g-a.covered-a.p]);
+ saveCsv(head,records,`113+114年_全台與各縣市前150名命中率_模型前${trialLimit}名涵蓋試算`,false,true)
+}
+function exportTrial(areas,title,selected=-1){
+ const scope=areas[0].k?'縣內':'全台';
+ const head=['縣市','鄉鎮市區','村里','村里代碼','試算結果','環境潛勢+歷史案件'+scope+'名次','機關'+scope+'名次','機關兩年總分','環境潛勢+歷史案件分數','機關113年分數','機關114年分數','模型試算名次上限','機關名次上限'];
+ const records=areas.flatMap(({rows,k})=>rows.filter(r=>topAgency(r,k)&&(selected<0||trialStatus(r,k)===selected)).map(r=>[r.c,r.t,r.v,r.pendingYear?'':r.id,trialLabels[trialStatus(r,k)],modelRank(r,k),hitRank(r,k),...[r.joint?.total,r.b?.[2],r.y[0]?.[9],r.y[1]?.[9]].map(x=>x==null?'':fmt(x)),trialLimit,comparisonN]));
+ saveCsv(head,records,`113+114年_${title}機關前150名_模型前${trialLimit}名_${trialLabels[selected]||'涵蓋試算'}`,false,true)
+}
+function rateFigure(a,trial){
+ const denom=trial?a.g:a.n,extra=trial?a.extra:0;
+ const caption=trial?`原有 ${num(a.h)}　新增 ${num(extra)}　共 ${num(a.covered)} / ${num(a.g)}`:`共同入選 ${num(a.h)} / 模型 ${num(a.n)}`;
+ return `<div class="rateFigure"><div><b>${a.c||'全台'}${trial?'涵蓋率':'命中率'}</b><div class="rateChange">${trial?`<span>原 ${a.coverage} →</span>`:''}<strong>${trial?a.trialRate:a.rate}</strong></div></div>
+ ${compareBar(a.h,denom,extra)}<div><span>${caption}</span>${trial?`<b>+${a.gain} 百分點</b>`:''}</div></div>`
+}
+function comparisonRow(a,i,trial,head){
+ const {c,n,g,p,h,rate,coverage,extra,covered,trialRate,gain}=a;
+ const first=i<0?c:`<button type="button" class="areaLink" aria-label="查看${c||'全台'}村里明細">${c||'全台'} <span aria-hidden="true">›</span></button>`;
+ const cells=trial
+  ?[first,num(g),num(p),num(h),coverage,`<b class="gained">${g?'+'+num(extra):'—'}</b>`,num(covered),`<strong>${trialRate}</strong>${compareBar(h,g,extra)}`,g?'+'+gain:'—']
+  :[first,num(n),num(g),num(p),num(h),`<strong>${rate}</strong>${compareBar(h,n)}`,coverage,ratioText(h,g-p)];
+ return `<tr${i>=0?` data-area="${i}"`:''}>${cells.map((v,j)=>`<td data-label="${head[j]}"${j===(trial?7:5)?' class="mainRate"':''}>${v}</td>`).join('')}</tr>`
+}
+function showTopSummary(trial=false,returnTo=-1){
+ const head=trial?['地區','機關入選','待核對','原命中','原涵蓋率','新增涵蓋','涵蓋總數','試算涵蓋率','增加百分點']:['地區','模型入選','機關入選','待核對','命中數','命中率','機關涵蓋率','核對後涵蓋率'];
+ const intro=trial?'機關固定前 150 名，調整模型名次看新增村里。':'同一村里在雙方前 150 名就算命中，名次可不同。';
+ const guide=trial?'涵蓋率 ＝（原命中＋新增涵蓋）÷ 機關入選數。增加百分點 ＝ 新增涵蓋數 ÷ 機關入選數 × 100，算完才四捨五入。試算不會更動原排名。':'命中率 ＝ 命中數 ÷ 模型入選數。機關涵蓋率改以機關入選數為分母，核對後涵蓋率再從分母扣除待核對筆數。';
+ show('全台與各縣市名單比對',`<div class="matchPanel${trial?' trial':''}">
+ <div class="compareNav"><div class="compareTabs" role="group" aria-label="比對方式">
+ <button id="fixedView" aria-pressed="${!trial}">前 150 名比對</button><button id="trialView" aria-pressed="${trial}">前段涵蓋試算</button></div>
+ <span>環境潛勢＋歷史案件 × 機關分析　113＋114 年</span></div>
+ <p class="compareIntro">${intro}</p>
+ ${trial?`<div class="limitTools"><label for="trialLimit">模型名次上限</label><div class="presets">
+ ${[150,200,300].map(n=>`<button data-limit="${n}" aria-pressed="${trialLimit===n}">前 ${n}</button>`).join('')}</div>
+ <div class="customLimit"><span>自訂前</span><input id="trialLimit" inputmode="numeric" type="number" min="150" max="${maxTrialLimit}" step="1" required value="${trialLimit}" aria-describedby="limitHint limitError"><span>名</span></div>
+ <small id="limitHint">150 至 ${num(maxTrialLimit)} 名</small></div><p id="limitError" role="alert" hidden></p>`:''}
+ <div id="validStats">
+ <div id="rateFigures" role="status" aria-live="polite" aria-atomic="true"></div>
+ <p class="compareNote">全台只看全台排名。分縣合計先按各縣市名次比對，再加總 22 縣市筆數計算。未滿名額按實際筆數計。</p>
+ <details class="compareGuide"><summary>${trial?'怎麼算涵蓋率與增幅？':'命中率與涵蓋率有何不同？'}</summary>
+ <p>${guide}</p><p>地名待核對者保留在機關名單，不計入命中或新增。缺少分母時顯示「—」。兩方都使用歷史通報，重疊比例無法代表預測準確度。</p></details>
+ <div class="matchTools downloads"><span>查看村里明細</span><select id="jumpArea" aria-label="直接查看地區明細"><option value="" selected disabled>選擇地區</option>${comparisonAreas.map((a,i)=>`<option value="${i}">${a.c||'全台'}</option>`).join('')}</select>
+ <button id="summaryCsv" class="primary">下載統計表</button><button id="allNational">下載全台明細</button><button id="allCounties">下載各縣市明細</button></div>
+ <table id="topAreas" aria-label="${trial?'機關前 150 名涵蓋試算':'前 150 名命中率統計'}"><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody></tbody><tfoot></tfoot></table>
+ <p class="note">金門縣與連江縣在機關表中沒有可排名的紀錄。當地的命中率為 0%，無法據此判定風險高低。</p></div></div>`);
+ $('fixedView').onclick=()=>{if(trial)showTopSummary(false)};
+ $('trialView').onclick=()=>{if(!trial)showTopSummary(true)};
+ const table=$('topAreas');
+ function renderStats(){
+  const stats=trialStats(),totals=stats[stats.length-1];
+  $('rateFigures').innerHTML=[stats[0],totals].map(a=>rateFigure(a,trial)).join('');
+  table.tBodies[0].innerHTML=stats.slice(0,-1).map((a,i)=>comparisonRow(a,i,trial,head)).join('');
+  table.tFoot.innerHTML=comparisonRow(totals,-1,trial,head);
+  $('summaryCsv').onclick=()=>exportHitSummary(stats)
+ }
+ renderStats();
+ if(trial){
+  const input=$('trialLimit');
+  input.oninput=()=>{
+   const next=input.valueAsNumber;
+   const valid=/^\d+$/.test(input.value)&&Number.isInteger(next)&&next>=comparisonN&&next<=maxTrialLimit;
+   input.setAttribute('aria-invalid',String(!valid));
+   $('limitError').textContent=valid?'':`請輸入 150 到 ${num(maxTrialLimit)} 之間的整數，或選用預設名次。`;
+   $('limitError').hidden=valid;
+   $('validStats').hidden=!valid;
+   for(const b of document.querySelectorAll('#content [data-limit]'))b.setAttribute('aria-pressed',valid&&+b.dataset.limit===next);
+   for(const id of ['summaryCsv','allNational','allCounties'])$(id).disabled=!valid;
+   if(!valid)return;
+   trialLimit=next;
+   renderStats()
+  };
+  for(const b of document.querySelectorAll('#content [data-limit]'))b.onclick=()=>{input.value=b.dataset.limit;input.oninput()}
+ }
+ $('jumpArea').onchange=e=>showTopList(comparisonAreas[+e.target.value],trial);
+ table.onclick=e=>{const tr=e.target.closest('[data-area]');if(tr)showTopList(comparisonAreas[+tr.dataset.area],trial)};
+ const download=trial?exportTrial:exportComparison;
+ $('allNational').onclick=()=>download([comparisonAreas[0]],'全台');
+ $('allCounties').onclick=()=>download(comparisonAreas.slice(1),'各縣市');
+ if(returnTo>=0){
+  const button=table.tBodies[0].rows[returnTo].querySelector('button');
+  button.focus({preventScroll:true});
+  if(button.getBoundingClientRect().bottom>$('dialog').getBoundingClientRect().bottom)button.scrollIntoView({block:'center'})
+ }else $(trial?'trialView':'fixedView').focus({preventScroll:true})
+}
+function showTopList(area,trial=false){
+ const {c,k,n,g,h,p,rate,coverage}=area;
+ const rows=trial?area.rows.filter(r=>topAgency(r,k)):area.rows;
+ const state=trial?trialStatus:hitIndex,labels=trial?trialLabels:hitLabels;
+ const extra=trial?cnt(rows,r=>state(r,k)===1):0;
+ const stats=trial
+  ?`<b>涵蓋率 ${ratioText(h+extra,g)}</b>　原命中 ${h} ＋ 新增 ${extra}　共 ${h+extra} / ${g}`
+  :`<b>命中率 ${rate}</b>　共同入選 ${h} / 模型 ${n}　·　機關涵蓋率 ${coverage}（${h} / ${g}）`;
+ const caption=trial?`機關取前 150 名，模型取前 ${num(trialLimit)} 名。${trialLimit===150?'目前和原比對範圍相同。':`「新增涵蓋」表示模型排在第 151 至 ${num(trialLimit)} 名。`}`
+  :`雙方各取前 150 名，任一方入選就會列出。僅模型 ${n-h} 筆，僅機關 ${g-h-p} 筆，另有 ${p} 筆待核對。`;
+ const head=['村里與行政區',trial?'試算結果':'比對結果','模型名次','機關名次','模型分數','機關總分'];
+ show((c||'全台')+(trial?'涵蓋試算':'前 150 名比對'),`<div class="matchPanel"><div class="matchTools listTools"><button id="backAreas">‹ 全台與各縣市</button>
  <select id="topRegion" aria-label="比對地區">${comparisonAreas.map((a,i)=>`<option value="${i}" ${a===area?'selected':''}>${a.c||'全台'}</option>`).join('')}</select>
- <button id="oneArea">下載本區明細</button></div>
- <p class="areaRate"><b>命中率 ${rate}</b>　共同入選 ${h} 筆 ／ 模型 ${n} 筆　·　機關 ${g} 筆，其中 ${p} 筆待核對</p>
- <p class="note">${matchScope(c)}，依 113＋114 年統計。${!g?'機關沒有可排名的紀錄。':''}兩份名單至少一方入選就列入明細，名次超過 150 仍顯示。</p>
- <div class="matchTools" id="areaFilters">${[-1,0,1,2,4].map((x,i)=>`<button data-state="${x}" aria-pressed="${x===-1}">${x===-1?'全部':hitLabels[x]} ${[rows.length,h,n-h,g-h-p,p][i]}</button>`).join('')}</div>
- <table id="topDetail"><thead><tr>${['村里與行政區','比對結果','模型名次','機關名次','模型分數','機關總分'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody></tbody></table><p id="noneTop" hidden>這個分類沒有村里。</p></div>`);
+ <button id="oneArea">下載篩選明細</button></div>
+ <p class="areaRate">${stats}</p>
+ <p class="note">${k?'縣內排名':'全台排名'}，113＋114 年。${g?caption:'機關沒有可排名的紀錄，無法計算涵蓋率。'}</p>
+ <div class="matchTools" id="areaFilters" role="group" aria-label="明細分類">${(trial?[-1,0,1,2,3]:[-1,0,1,2,4]).map(x=>`<button data-state="${x}" aria-pressed="${x===-1}">${x===-1?'全部':labels[x]} ${x===-1?rows.length:cnt(rows,r=>state(r,k)===x)}</button>`).join('')}</div>
+ <table id="topDetail" aria-label="村里名次及分數"><thead><tr>${head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody></tbody></table><p id="noneTop" role="status" hidden></p></div>`);
  function populate(selected){
-  const data=rows.filter(r=>selected<0||hitIndex(r,k)===selected);
+  const data=rows.filter(r=>selected<0||state(r,k)===selected);
   for(const b of $('areaFilters').children)b.setAttribute('aria-pressed',String(+b.dataset.state===selected));
-  $('topDetail').tBodies[0].innerHTML=data.map(r=>`<tr><td><b>${esc(r.v)}</b><small>${esc(r.c)} ${esc(r.t)}</small></td><td>${hitCell(r,k)}</td><td>${num(modelRank(r,k))}</td><td>${num(hitRank(r,k))}</td><td>${fmt(r.b?.[2])}</td><td>${fmt(r.joint?.total)}</td></tr>`).join('');
-  $('noneTop').hidden=!!data.length
+  $('topDetail').tBodies[0].innerHTML=data.map(r=>{
+   const status=trial?`<span class="hitState s${[0,5,1,4][state(r,k)]}">${labels[state(r,k)]}</span>`:hitCell(r,k);
+   const cells=[`<b>${esc(r.v)}</b><small>${esc(r.c)} ${esc(r.t)}</small>`,status,num(modelRank(r,k)),num(hitRank(r,k)),fmt(r.b?.[2]),fmt(r.joint?.total)];
+   return `<tr>${cells.map((v,j)=>`<td data-label="${head[j]}">${v}</td>`).join('')}</tr>`
+  }).join('');
+  $('noneTop').textContent=trial&&!g?'機關沒有可供比對的村里。':'這個分類沒有村里。';
+  $('noneTop').hidden=!!data.length;
+  $('topDetail').hidden=!data.length;
+  $('oneArea').disabled=!data.length;
+  $('oneArea').onclick=()=>trial?exportTrial([area],c||'全台',selected):exportComparison([{...area,rows:data}],(c||'全台')+(labels[selected]||''))
  }
  populate(-1);
  $('areaFilters').onclick=e=>{const b=e.target.closest('[data-state]');if(b)populate(+b.dataset.state)};
- $('backAreas').onclick=showTopSummary;
- $('oneArea').onclick=()=>exportComparison([area],c||'全台');
- $('topRegion').onchange=e=>showTopList(comparisonAreas[+e.target.value]);
+ $('backAreas').onclick=()=>showTopSummary(trial,comparisonAreas.indexOf(area));
+ $('topRegion').onchange=e=>{showTopList(comparisonAreas[+e.target.value],trial);$('topRegion').focus({preventScroll:true})};
  $('backAreas').focus({preventScroll:true})
 }
 
@@ -1315,6 +1569,7 @@ function refresh(){
  draw();
 }
 function reset(){
+ trialLimit=defaultTrialLimit;
  resetStats();
  for(const id of ['county','grade','bind','q'])$(id).value='';
  $('order').value='local';$('scope').value='list';$('agency').value=yr='both';cap=70;globalN=1465;refresh()
@@ -1384,7 +1639,8 @@ $('help').onclick=()=>show('三份名單怎麼看？',`<div class="method">
 <h3>機關分析</h3><p>預設採 113＋114 年全台前 1,500 名。本頁加總兩年原表總分，完整保留各年跨年加分。單年未列入則該年計 0 分。同分先看 114 年，再看 113 年，仍同分依原表順序。可切換 114 年（3,326 筆）或 113 年（3,160 筆）查閱個別年度與四級分布。四級包括監測區，列在分級表內不代表都是高風險。113 年與 114 年各有 93、98 筆地名待核對，仍列入機關表及聯集，但不列為已比對成功或已確認未入選。</p>
 <h3>原版環境潛勢</h3><p>用歷史通報估算環境條件與事件的關聯，將 100 公尺網格的縣內風險分位取平均，作為村里分數。每縣前 70 名共 1,465 筆，其中 7 筆缺村里名稱，保留代碼供核對。</p>
 <h3>動態統計</h3><p>圖表統計符合條件的所有頁面。點圖上的項目可以篩選，再點一次就會取消。每張圖會保留自己的其他選項，並套用其他圖的篩選。兩個圖表分頁可交叉篩選。下載 CSV 會帶入圖表條件。切換名單或更改上方查詢條件時，圖表選取會清除。</p><p>案件量預設按 113、114 年採計筆數合計。切換「分數與密度」可看各分數區間每 100 個有效網格的採計筆數。分子為該組兩年採計筆數，分母為同組有效網格數，再乘以 100。跨年通報圖按 113、114 年是否有點位區分，點選「僅 113 年」或「僅 114 年」即可查閱村里。地名待核對的資料不列入點位統計。機關合併版分別彙整兩年公安、交通和群聚件數，單年版只計當年。</p><h3>年度與名單比較</h3><p>機關合併版年度圖按機關原表三類件數統計，其他版本按我方點位筆數統計。點選某年某類案件的長條，可列出當年有這類紀錄的村里。113、114 年收錄管道不同，筆數變化不一定代表風險升降。名次圖顯示全台名次的分布，重疊圖按目前選取的模型名額、機關年度及級別統計。機關合併版比較兩年總分的變化，單年版按原表「跨年度重複」欄統計。</p>
-<h3>如何比對</h3><p>模型預設每縣市前 70 名，縣內前 10 名標為主要，其餘入選者標為次要。「依名額比對」按目前查詢名額統計。「前 150 名比對」使用兩份完整排名，分別比較全台和每個縣市的前 150 名。</p></div>`);
+<h3>如何比對</h3><p>模型預設每縣市前 70 名，縣內前 10 名標為主要，其餘入選者標為次要。「依名額比對」按目前查詢名額統計。「前 150 名比對」使用兩份完整排名，分別比較全台和每個縣市的前 150 名。</p><p>同一村里在雙方前 150 名內就算命中，名次可以不同。全台按全台名次計算，分縣合計則先在 22 縣市各自比對，再將命中總數除以模型入選總數。資料不足 150 筆時，依實際筆數計算。</p>
+ <h3>前段涵蓋試算</h3><p>機關前 150 名固定，模型預設放寬到前 200 名。涵蓋率是機關名單中有多少比例也在模型範圍內。選擇地區後點「新增涵蓋」，就能查閱模型第 151 名到設定上限之間的新增村里。試算不會改動分數、名單或前 150 名命中率。</p></div>`);
 function exportRows(rows,name,isAnnual=annual){
  const head=['縣市','行政區','村里','村里代碼','模型名額'];
  const modelHeader=m=>['狀態','縣內名次','全台名次','分數','主要因素'].map(h=>modes[m]+h);

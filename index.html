@@ -793,7 +793,7 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 
 #intro .actions{flex-wrap:wrap;max-width:100%}
 /* The overview uses the model's top 150 denominator, independently of list filters. */
-#hitOverview{margin:0 22px 14px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;gap:clamp(18px,3vw,48px);align-items:center;color:var(--deep)}
+#hitOverview{margin:0 22px 14px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,48px);align-items:center;color:var(--deep)}
 #topCompare{display:grid;text-align:left;justify-items:start;border:0;background:none;color:var(--tone);gap:0;padding:0;font-size:15px}
 #topCompare span:after{content:'›';font-size:18px;line-height:1;margin-left:8px}
 #topCompare:hover span,.areaLink:hover{text-decoration:underline;text-underline-offset:4px}
@@ -971,6 +971,21 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 
 
 }
+/* Plain-language definitions stay beside the live comparison figures. */
+.metricGuide{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 16px;color:var(--text);font-size:13px;line-height:1.65}
+.metricGuide>b{color:var(--deep);font-size:14px;flex:0 0 100%}
+.metricGuide span{flex:1 1 260px}
+.metricGuide strong{color:var(--tone)}
+.metricGuide small{flex:1 1 100%;color:var(--muted)}
+#hitOverview .metricGuide{flex:1 1 100%;border-top:1px dashed var(--control);padding-top:8px}
+#hitOverview .metricGuide>b{font-size:13px}
+.dialogGuide{margin:12px 0;padding:11px 14px;background:var(--soft);border:1px solid var(--accent-line);border-radius:10px}
+@media(max-width:700px){
+ .metricGuide{gap:3px 10px;font-size:12px}
+ .metricGuide span{flex-basis:100%}
+ #hitOverview .metricGuide{padding-top:7px}
+ .dialogGuide{padding:9px 10px}
+}
 
 </style></head>
 <body data-mode="b">
@@ -1013,6 +1028,12 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
 <section class="card" id="list">
 <div id="intro"><div><h2 id="title"></h2><p id="description"></p></div><div class="actions"><button id="help">怎麼看？</button><button id="compare">依名額比對</button></div></div>
 <div id="hitOverview" hidden>
+ <div id="metricGuide" class="metricGuide" aria-label="命中率與涵蓋率說明">
+  <b>兩個百分比怎麼看</b>
+  <span><strong>命中率</strong> 看模型名單，有多少也被機關選到。</span>
+  <span><strong>涵蓋率</strong> 看機關名單，有多少被模型涵蓋。</span>
+  <small>同一村里進入雙方前 150 名就算命中，名次不必相同。兩邊名單筆數不同時，兩個百分比也會不同。</small>
+ </div>
  <button type="button" id="topCompare" aria-haspopup="dialog"><span>縣內前 150 名比對</span><small>同村里入選即可，名次可不同</small></button>
  <div id="quickRates"></div>
  <button type="button" id="openTrial" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>前段涵蓋試算</button>
@@ -1154,7 +1175,8 @@ body[data-joint=true][data-mode=g] #title{text-wrap:balance}
  </summary>
  <div class="hitNotes">
   <div>
-   <p>各縣市各自比對縣內前 150 名。選「全部縣市」會將 22 縣市的入選數與命中數分別加總後計算。同一村里在雙方前 150 名內即算命中，名次可不同。未滿 150 名採實際入選數。命中率 ＝ 與機關分析共同入選的村里數 ÷ 該模型在這個地區的入選數。</p>
+   <p>各縣市各自比對縣內前 150 名。選「全部縣市」會將 22 縣市的入選數與命中數分別加總後計算。同一村里在雙方前 150 名內即算命中，名次可不同。未滿 150 名採實際入選數。</p>
+   <p><b>命中率</b> 共同入選數 ÷ 模型入選數，表示模型名單有多少與機關名單重疊。<b>機關涵蓋率</b> 共同入選數 ÷ 機關入選數，表示機關名單有多少被模型涵蓋。兩邊名單數量不同時，兩個百分比會不同。</p>
    <p id="hitBase"></p>
    <p>「模型」指環境潛勢＋歷史案件。「僅模型」與「僅機關」代表只有一方入選，「皆未入選」代表兩邊都在前 150 名以外。</p>
    <p>頁首的「前段涵蓋試算」可放寬模型名次，查看機關名單中多涵蓋哪些村里。這裡的固定比對只隨縣市切換，不受下方名單的名額、搜尋或圖表篩選影響。命中率反映名單重疊程度，無法用來判斷預測準確度。</p>
@@ -1300,6 +1322,9 @@ function updateHitSummary(){
  if($('hitInfo').hidden)return;
  const area=currentArea(),{n,g,h,p,rate}=area;
  $('quickRates').innerHTML=quickRate(area,false)+quickRate(area,true);
+ $('metricGuide').querySelector('small').textContent=area.g&&area.n&&area.h!==undefined
+  ? `目前是縣內前 150 名。共同入選 ${num(area.h)} 筆，模型 ${num(area.n)} 筆，機關 ${num(area.g)} 筆。命中率和涵蓋率的分母不同，所以數字可能差很多。`
+  : '目前是各縣市前 150 名。兩邊名單筆數不同時，兩個百分比會不同。';
  $('hitArea').textContent=(county||'分縣合計')+' · 縣內前 150 名命中率';
  $('hitB').innerHTML=`<span>環境潛勢＋歷史案件</span><strong>${rate}</strong><span class="hitRatio">${n?num(h)+' / '+num(n):'無入選'}</span>`;
  $('hitBase').textContent=`${area.c}模型入選 ${num(n)} 筆，機關入選 ${num(g)} 筆。${g?'其中 '+p+' 筆地名待核對，保留在機關名單內，不計為命中。':'機關沒有可排名的紀錄。'}`;
@@ -1387,6 +1412,12 @@ function showTopSummary(trial=false,returnTo=-1){
  <small id="limitHint">150 至 ${num(maxTrialLimit)} 名</small></div><p id="limitError" role="alert" hidden></p>`:''}
  <div id="validStats">
  <p class="sumTitle">22 縣市合計</p><div id="rateFigures" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="metricGuide dialogGuide">
+  <b>先看這兩個定義</b>
+  <span><strong>命中率</strong> 共同入選數 ÷ 模型入選數。它回答模型名單有多少和機關名單重疊。</span>
+  <span><strong>機關涵蓋率</strong> 共同入選數 ÷ 機關入選數。它回答機關名單有多少被模型涵蓋。</span>
+  <small>例如同一縣市模型有 95 筆、機關有 21 筆、共同 17 筆，命中率是 17.89%，機關涵蓋率是 80.95%。</small>
+ </div>
  <p class="compareNote">各縣市獨立排名，未滿名額採實際筆數。分縣合計以 22 縣市的筆數加總後計算。</p>
  <details class="compareGuide"><summary>${trial?'怎麼算涵蓋率與增幅？':'命中率與涵蓋率有何不同？'}</summary>
  <p>${guide}</p><p>地名待核對者保留在機關名單，不計入命中或新增。缺少分母時顯示「—」。兩方都使用歷史通報，重疊比例無法代表預測準確度。</p></details>
